@@ -9,7 +9,6 @@
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --success: #16a34a;
-      --bg: #eef2ff;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
@@ -75,15 +74,6 @@
       background: #dcfce7; padding: 9px; border-radius: 8px;
       margin-top: 8px; color: #166534; font-size: 14px;
     }
-    .pdf-item {
-      display: flex; justify-content: space-between; align-items: center;
-      background: #eff6ff; padding: 10px 12px; border-radius: 8px;
-      margin-top: 8px; border: 1px solid #bfdbfe; gap: 10px;
-    }
-    .pdf-item a {
-      background: var(--primary); color: white; text-decoration: none;
-      padding: 6px 10px; border-radius: 6px; font-size: 13px; font-weight: bold; white-space: nowrap;
-    }
     .section-title {
       font-size: 15px; font-weight: 700; color: var(--text);
       margin: 18px 0 8px; padding-bottom: 5px; border-bottom: 2px solid #e2e8f0;
@@ -101,7 +91,7 @@
 <body>
   <div class="box">
     <h1>AmphiLive</h1>
-    <div class="subtitle">Questions en direct & Supports de cours (FSJP)</div>
+    <div class="subtitle">Questions en direct entre étudiants et professeurs (FSJP)</div>
 
     <div class="tabs">
       <button class="tab active" id="tabEtudiant" onclick="switchMode('etudiant')">Étudiant</button>
@@ -118,9 +108,7 @@
 
       <div id="studentRoomArea" class="hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <span class="room-badge" id="studentRoomTitle"></span>
-          </div>
+          <div><span class="room-badge" id="studentRoomTitle"></span></div>
           <button onclick="leaveRoom()" style="border:none;background:#e2e8f0;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;">Changer</button>
         </div>
 
@@ -129,9 +117,7 @@
         <input type="text" id="studentName" placeholder="Ton nom ou prénom (facultatif)">
         <textarea id="studentQuestion" rows="3" placeholder="Écris ta question ici..."></textarea>
         <button class="btn btn-success" id="btnSendQ" onclick="sendQuestion()">Envoyer en privé au prof</button>
-
-        <div class="section-title">Supports de cours (PDF)</div>
-        <div id="studentPdfList"><p style="font-size:13px;color:#64748b;">Aucun PDF disponible pour le moment.</p></div>
+        <div id="studentStatus" style="font-size:13px;color:#16a34a;margin-top:10px;"></div>
       </div>
     </div>
 
@@ -165,12 +151,6 @@
           </div>
           <p style="font-size:12px;color:#64748b;">Donne ce code aux étudiants pour qu'ils rejoignent la salle.</p>
 
-          <div class="section-title">Ajouter un lien PDF de cours (gratuit)</div>
-          <input type="text" id="pdfTitle" placeholder="Titre du document (ex: Chapitre 1 - L'État)">
-          <input type="url" id="pdfUrl" placeholder="Lien Google Drive / Dropbox / OneDrive (https://...)">
-          <button class="btn btn-primary" id="btnAddPdf" onclick="addPdfLink()">Ajouter le PDF</button>
-          <div id="profPdfList" style="margin-top:8px;"></div>
-
           <div class="section-title">Questions des étudiants (visible par toi seul)</div>
           <div id="profQuestionsList"></div>
         </div>
@@ -200,8 +180,6 @@
 
     let currentRoomCode = null;
     let unsubQuestions = null;
-    let unsubPdfs = null;
-    let unsubStudentPdfs = null;
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -216,15 +194,6 @@
       return div.innerHTML;
     }
 
-    function isSafeUrl(url) {
-      try {
-        const parsed = new URL(url);
-        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-      } catch {
-        return false;
-      }
-    }
-
     window.switchMode = function(mode) {
       document.getElementById('viewEtudiant').classList.toggle('hidden', mode !== 'etudiant');
       document.getElementById('viewProf').classList.toggle('hidden', mode !== 'prof');
@@ -232,6 +201,7 @@
       document.getElementById('tabProf').classList.toggle('active', mode === 'prof');
     };
 
+    // ================= AUTH PROFESSEUR =================
     onAuthStateChanged(auth, (user) => {
       if (user) {
         document.getElementById('profAuthBox').classList.add('hidden');
@@ -269,6 +239,7 @@
 
     window.profLogout = () => signOut(auth);
 
+    // ================= SALLES & QUESTIONS =================
     window.createRoom = async function() {
       const name = document.getElementById('newRoomName').value.trim();
       if (!name) return alert("Écris le nom du cours !");
@@ -313,7 +284,6 @@
       document.getElementById('activeRoomCode').textContent = code;
 
       if (unsubQuestions) unsubQuestions();
-      if (unsubPdfs) unsubPdfs();
 
       const qRef = query(collection(db, "rooms", code, "questions"), orderBy("createdAt", "desc"));
       unsubQuestions = onSnapshot(qRef, (snap) => {
@@ -333,9 +303,6 @@
           </div>`;
         }).join('');
       });
-
-      const pdfRef = query(collection(db, "rooms", code, "pdfs"), orderBy("createdAt", "desc"));
-      unsubPdfs = onSnapshot(pdfRef, (snap) => renderPdfList(snap, 'profPdfList'));
     };
 
     window.replyQuestion = async function(qId) {
@@ -344,49 +311,6 @@
       await updateDoc(doc(db, "rooms", currentRoomCode, "questions", qId), { reponse: val });
       showToast("Réponse envoyée !");
     };
-
-    window.addPdfLink = async function() {
-      if (!currentRoomCode) return;
-      const title = document.getElementById('pdfTitle').value.trim();
-      const url = document.getElementById('pdfUrl').value.trim();
-      if (!title || !url) return alert("Indique un titre et un lien PDF.");
-      if (!isSafeUrl(url)) return alert("Le lien doit commencer par https:// ou http://");
-
-      const btn = document.getElementById('btnAddPdf');
-      btn.disabled = true;
-      btn.textContent = "Ajout...";
-      try {
-        await addDoc(collection(db, "rooms", currentRoomCode, "pdfs"), {
-          title,
-          url,
-          createdAt: serverTimestamp()
-        });
-        document.getElementById('pdfTitle').value = '';
-        document.getElementById('pdfUrl').value = '';
-        showToast("Lien PDF ajouté à la salle !");
-      } catch (e) {
-        alert("Erreur : " + e.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Ajouter le PDF";
-      }
-    };
-
-    function renderPdfList(snap, elementId) {
-      const el = document.getElementById(elementId);
-      if (snap.empty) {
-        el.innerHTML = '<p style="font-size:13px;color:#64748b;">Aucun PDF disponible pour le moment.</p>';
-        return;
-      }
-      el.innerHTML = snap.docs.map(d => {
-        const p = d.data();
-        const safeHref = isSafeUrl(p.url) ? escapeHtml(p.url) : '#';
-        return `<div class="pdf-item">
-          <span style="font-size:14px;font-weight:600;">${escapeHtml(p.title)}</span>
-          <a href="${safeHref}" target="_blank" rel="noopener noreferrer">Ouvrir</a>
-        </div>`;
-      }).join('');
-    }
 
     window.joinRoom = async function() {
       const code = document.getElementById('studentRoomCode').value.trim().toUpperCase();
@@ -398,10 +322,7 @@
       document.getElementById('joinRoomBox').classList.add('hidden');
       document.getElementById('studentRoomArea').classList.remove('hidden');
       document.getElementById('studentRoomTitle').textContent = `${snap.data().name} (${code})`;
-
-      if (unsubStudentPdfs) unsubStudentPdfs();
-      const pdfRef = query(collection(db, "rooms", code, "pdfs"), orderBy("createdAt", "desc"));
-      unsubStudentPdfs = onSnapshot(pdfRef, (s) => renderPdfList(s, 'studentPdfList'));
+      document.getElementById('studentStatus').textContent = '';
       showToast("Salle rejointe !");
     };
 
@@ -427,6 +348,7 @@
           createdAt: serverTimestamp()
         });
         document.getElementById('studentQuestion').value = '';
+        document.getElementById('studentStatus').textContent = "Question envoyée au professeur.";
         showToast("Question envoyée en privé au prof !");
       } catch (e) {
         alert("Erreur : " + e.message);
