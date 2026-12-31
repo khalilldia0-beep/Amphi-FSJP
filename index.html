@@ -3,53 +3,196 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amphi Questions - FSJP</title>
+  <title>AmphiLive - FSJP</title>
   <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { background: #f2f4f8; margin: 0; padding: 15px; display: flex; justify-content: center; }
-    .box { background: white; width: 100%; max-width: 480px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    h1 { text-align: center; font-size: 22px; margin-top: 0; color: #1e293b; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-    .tab { flex: 1; padding: 12px; border: none; border-radius: 8px; background: #e2e8f0; font-weight: bold; cursor: pointer; font-size: 15px; }
-    .tab.active { background: #2563eb; color: white; }
-    input, textarea { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
-    button.send { width: 100%; padding: 12px; background: #16a34a; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
-    button.send:active { opacity: 0.85; }
-    .card { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px; border-radius: 6px; margin-top: 12px; word-wrap: break-word; }
-    .reply { background: #dcfce7; padding: 8px; border-radius: 6px; margin-top: 8px; color: #166534; }
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --bg: #eef2ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 100%);
+      margin: 0; padding: 15px; min-height: 100vh;
+      display: flex; justify-content: center; align-items: flex-start;
+    }
+    .box {
+      background: var(--card); width: 100%; max-width: 520px;
+      padding: 22px; border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    h1 { text-align: center; font-size: 24px; margin: 0 0 6px; color: var(--primary-dark); }
+    .subtitle { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; background: #f1f5f9; padding: 5px; border-radius: 12px; }
+    .tab {
+      flex: 1; padding: 10px; border: none; border-radius: 9px;
+      background: transparent; font-weight: 600; cursor: pointer;
+      color: var(--muted); transition: all 0.25s ease;
+    }
+    .tab.active { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+    input, textarea {
+      width: 100%; padding: 12px 14px; margin-bottom: 10px;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+    button.btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+    button.btn:active { transform: scale(0.98); }
+    button.btn-primary { background: var(--primary); color: white; }
+    button.btn-success { background: var(--success); color: white; }
+    button.btn-danger { background: #ef4444; color: white; margin-top: 8px; }
+    button.btn-outline { background: #e2e8f0; color: var(--text); margin-top: 8px; }
+    .card {
+      background: #f8fafc; border-left: 4px solid var(--primary);
+      padding: 13px; border-radius: 10px; margin-top: 12px;
+      animation: popIn 0.3s ease; word-wrap: break-word;
+    }
+    .room-badge {
+      display: inline-block; background: #dbeafe; color: #1e40af;
+      padding: 5px 12px; border-radius: 20px; font-weight: 700; font-size: 14px;
+      letter-spacing: 1px;
+    }
+    .reply {
+      background: #dcfce7; padding: 9px; border-radius: 8px;
+      margin-top: 8px; color: #166534; font-size: 14px;
+    }
+    .pdf-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #eff6ff; padding: 10px 12px; border-radius: 8px;
+      margin-top: 8px; border: 1px solid #bfdbfe;
+    }
+    .pdf-item a {
+      background: var(--primary); color: white; text-decoration: none;
+      padding: 6px 10px; border-radius: 6px; font-size: 13px; font-weight: bold;
+    }
+    .section-title {
+      font-size: 15px; font-weight: 700; color: var(--text);
+      margin: 18px 0 8px; padding-bottom: 5px; border-bottom: 2px solid #e2e8f0;
+    }
     .hidden { display: none; }
-    .status { font-size: 12px; color: #16a34a; text-align: center; margin-top: 15px; font-weight: bold; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: white; padding: 10px 20px;
+      border-radius: 30px; font-size: 14px; font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2); z-index: 999;
+      animation: fadeIn 0.3s ease;
+    }
   </style>
 </head>
 <body>
   <div class="box">
-    <h1>Amphi Questions</h1>
+    <h1>🎓 AmphiLive</h1>
+    <div class="subtitle">Questions en direct & Supports de cours (FSJP)</div>
 
     <div class="tabs">
-      <button class="tab active" id="btnEtudiant" onclick="switchTab('etudiant')">Étudiant</button>
-      <button class="tab" id="btnProf" onclick="switchTab('prof')">Professeur</button>
+      <button class="tab active" id="tabEtudiant" onclick="switchMode('etudiant')">👨‍🎓 Étudiant</button>
+      <button class="tab" id="tabProf" onclick="switchMode('prof')">👨‍🏫 Professeur</button>
     </div>
 
-    <!-- VUE ÉTUDIANT -->
-    <div id="etudiant">
-      <input type="text" id="nom" placeholder="Ton nom ou prénom (facultatif)">
-      <textarea id="question" rows="3" placeholder="Écris ta question pour le professeur..."></textarea>
-      <button class="send" id="btnEnvoyer" onclick="envoyerQuestion()">Envoyer la question</button>
-      <div id="listeEtudiant"></div>
+    <!-- ==================== ESPACE ÉTUDIANT ==================== -->
+    <div id="viewEtudiant">
+      <div id="joinRoomBox">
+        <p style="font-size:14px;color:#475569;margin-top:0;">Entre le <b>code de la salle</b> donné par le professeur :</p>
+        <input type="text" id="studentRoomCode" placeholder="Ex: FSJP-4821" style="text-transform:uppercase;">
+        <button class="btn btn-primary" onclick="joinRoom()">Rejoindre la salle</button>
+      </div>
+
+      <div id="studentRoomArea" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <span class="room-badge" id="studentRoomTitle"></span>
+          </div>
+          <button onclick="leaveRoom()" style="border:none;background:#e2e8f0;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;">Changer</button>
+        </div>
+
+        <div class="section-title">❓ Poser une question au professeur</div>
+        <p style="font-size:12px;color:#64748b;margin:0 0 8px;">🔒 Seul le professeur verra ta question.</p>
+        <input type="text" id="studentName" placeholder="Ton nom ou prénom (facultatif)">
+        <textarea id="studentQuestion" rows="3" placeholder="Écris ta question ici..."></textarea>
+        <button class="btn btn-success" id="btnSendQ" onclick="sendQuestion()">Envoyer en privé au prof</button>
+
+        <div class="section-title">📄 Supports de cours (PDF)</div>
+        <div id="studentPdfList"><p style="font-size:13px;color:#64748b;">Aucun PDF disponible pour le moment.</p></div>
+      </div>
     </div>
 
-    <!-- VUE PROFESSEUR -->
-    <div id="prof" class="hidden">
-      <div id="listeProf"></div>
-    </div>
+    <!-- ==================== ESPACE PROFESSEUR ==================== -->
+    <div id="viewProf" class="hidden">
+      <!-- Connexion / Inscription Prof -->
+      <div id="profAuthBox">
+        <p style="font-size:14px;color:#475569;margin-top:0;text-align:center;">Connecte-toi ou crée ton compte professeur :</p>
+        <input type="email" id="profEmail" placeholder="Adresse e-mail">
+        <input type="password" id="profPassword" placeholder="Mot de passe (6 caractères min.)">
+        <button class="btn btn-primary" onclick="profLogin()">Se connecter</button>
+        <button class="btn btn-outline" onclick="profSignup()">Créer un compte professeur</button>
+      </div>
 
-    <div class="status" id="statusText">Connexion en temps réel...</div>
+      <!-- Tableau de bord Prof -->
+      <div id="profDashBox" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span style="font-size:13px;color:#475569;" id="profEmailLabel"></span>
+          <button onclick="profLogout()" style="border:none;background:#fee2e2;color:#b91c1c;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold;">Déconnexion</button>
+        </div>
+
+        <!-- Créer une salle -->
+        <div class="section-title">➕ Créer une nouvelle salle</div>
+        <input type="text" id="newRoomName" placeholder="Nom du cours (ex: Droit constitutionnel L1)">
+        <button class="btn btn-success" onclick="createRoom()">Créer une salle</button>
+
+        <!-- Liste des salles du prof -->
+        <div class="section-title">🏫 Mes salles</div>
+        <div id="profRoomsList"></div>
+
+        <!-- Salle active sélectionnée par le prof -->
+        <div id="profActiveRoom" class="hidden" style="margin-top:15px;padding-top:10px;border-top:2px dashed #cbd5e1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong id="activeRoomName" style="font-size:16px;"></strong>
+            <span class="room-badge" id="activeRoomCode"></span>
+          </div>
+          <p style="font-size:12px;color:#64748b;">Donne ce code aux étudiants pour qu'ils rejoignent la salle.</p>
+
+          <!-- Upload PDF -->
+          <div class="section-title">📤 Ajouter un PDF de cours</div>
+          <input type="text" id="pdfTitle" placeholder="Titre du document (ex: Chapitre 1 - L'État)">
+          <input type="file" id="pdfFile" accept="application/pdf">
+          <button class="btn btn-primary" id="btnUploadPdf" onclick="uploadPdf()">Téléverser le PDF</button>
+          <div id="profPdfList" style="margin-top:8px;"></div>
+
+          <!-- Questions reçues (Privé prof) -->
+          <div class="section-title">🔒 Questions des étudiants (visible par toi seul)</div>
+          <div id="profQuestionsList"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- Firebase SDK -->
+  <div id="toast" class="toast hidden"></div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, addDoc, onSnapshot, updateDoc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDITmvnYQ3lCWTH-rejb5DhLDkDX_COrYk",
@@ -61,100 +204,249 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
-    const questionsRef = collection(db, "questions");
+    const storage = getStorage(app);
 
-    let questions = [];
+    let currentRoomCode = null;
+    let unsubQuestions = null;
+    let unsubPdfs = null;
+    let unsubStudentPdfs = null;
 
-    // Écoute en temps réel
-    const q = query(questionsRef, orderBy("createdAt", "desc"));
-    onSnapshot(q, (snapshot) => {
-      questions = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      document.getElementById('statusText').textContent = "En direct (connecté)";
-      afficher();
-    }, (error) => {
-      console.error(error);
-      document.getElementById('statusText').style.color = "#dc2626";
-      document.getElementById('statusText').textContent = "Erreur de connexion à la base de données.";
-    });
-
-    window.switchTab = function(mode) {
-      document.getElementById('etudiant').classList.toggle('hidden', mode !== 'etudiant');
-      document.getElementById('prof').classList.toggle('hidden', mode !== 'prof');
-      document.getElementById('btnEtudiant').classList.toggle('active', mode === 'etudiant');
-      document.getElementById('btnProf').classList.toggle('active', mode === 'prof');
-      afficher();
-    };
-
-    window.envoyerQuestion = async function() {
-      const nom = document.getElementById('nom').value.trim() || 'Étudiant anonyme';
-      const texte = document.getElementById('question').value.trim();
-      if (!texte) return alert('Écris une question d’abord !');
-
-      const btn = document.getElementById('btnEnvoyer');
-      btn.disabled = true;
-      btn.textContent = "Envoi...";
-
-      try {
-        await addDoc(questionsRef, {
-          nom: nom,
-          texte: texte,
-          reponse: '',
-          createdAt: serverTimestamp()
-        });
-        document.getElementById('question').value = '';
-      } catch (e) {
-        alert("Erreur lors de l'envoi : " + e.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Envoyer la question";
-      }
-    };
-
-    window.repondre = async function(id) {
-      const repInput = document.getElementById('rep-' + id);
-      const rep = repInput.value.trim();
-      if (!rep) return;
-
-      try {
-        const docRef = doc(db, "questions", id);
-        await updateDoc(docRef, { reponse: rep });
-      } catch (e) {
-        alert("Erreur lors de la réponse : " + e.message);
-      }
-    };
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
 
     function escapeHtml(text) {
       const div = document.createElement('div');
-      div.textContent = text;
+      div.textContent = text || '';
       return div.innerHTML;
     }
 
-    function afficher() {
-      const le = document.getElementById('listeEtudiant');
-      const lp = document.getElementById('listeProf');
+    window.switchMode = function(mode) {
+      document.getElementById('viewEtudiant').classList.toggle('hidden', mode !== 'etudiant');
+      document.getElementById('viewProf').classList.toggle('hidden', mode !== 'prof');
+      document.getElementById('tabEtudiant').classList.toggle('active', mode === 'etudiant');
+      document.getElementById('tabProf').classList.toggle('active', mode === 'prof');
+    };
 
-      le.innerHTML = questions.map(q => `
-        <div class="card">
-          <strong>${escapeHtml(q.nom)} :</strong> ${escapeHtml(q.texte)}
-          ${q.reponse
-            ? `<div class="reply"><strong>Prof :</strong> ${escapeHtml(q.reponse)}</div>`
-            : `<div style="font-size:12px;color:#64748b;margin-top:5px;">En attente de réponse...</div>`}
-        </div>
-      `).join('');
+    // ================= AUTH PROFESSEUR =================
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById('profAuthBox').classList.add('hidden');
+        document.getElementById('profDashBox').classList.remove('hidden');
+        document.getElementById('profEmailLabel').textContent = "👤 " + user.email;
+        loadProfRooms(user.uid);
+      } else {
+        document.getElementById('profAuthBox').classList.remove('hidden');
+        document.getElementById('profDashBox').classList.add('hidden');
+      }
+    });
 
-      lp.innerHTML = questions.length === 0
-        ? '<p style="text-align:center;color:#64748b;">Aucune question pour le moment.</p>'
-        : questions.map(q => `
-        <div class="card">
-          <strong>${escapeHtml(q.nom)} :</strong> ${escapeHtml(q.texte)}
-          ${q.reponse
-            ? `<div class="reply"><strong>Ta réponse :</strong> ${escapeHtml(q.reponse)}</div>`
-            : `<input type="text" id="rep-${q.id}" placeholder="Ta réponse..." style="margin-top:8px;">
-               <button class="send" onclick="repondre('${q.id}')">Répondre</button>`}
-        </div>
-      `).join('');
+    window.profLogin = async function() {
+      const email = document.getElementById('profEmail').value.trim();
+      const pass = document.getElementById('profPassword').value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showToast("Connexion réussie !");
+      } catch (e) {
+        alert("Erreur de connexion : " + e.message);
+      }
+    };
+
+    window.profSignup = async function() {
+      const email = document.getElementById('profEmail').value.trim();
+      const pass = document.getElementById('profPassword').value;
+      if (pass.length < 6) return alert("Le mot de passe doit contenir au moins 6 caractères.");
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+        showToast("Compte professeur créé !");
+      } catch (e) {
+        alert("Erreur d'inscription : " + e.message);
+      }
+    };
+
+    window.profLogout = () => signOut(auth);
+
+    // ================= GESTION DES SALLES (PROF) =================
+    window.createRoom = async function() {
+      const name = document.getElementById('newRoomName').value.trim();
+      if (!name) return alert("Écris le nom du cours !");
+      const code = "FSJP-" + Math.floor(1000 + Math.random() * 9000);
+      try {
+        await setDoc(doc(db, "rooms", code), {
+          code,
+          name,
+          ownerId: auth.currentUser.uid,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById('newRoomName').value = '';
+        showToast("Salle créée : " + code);
+        openProfRoom(code, name);
+      } catch (e) {
+        alert("Erreur : " + e.message);
+      }
+    };
+
+    function loadProfRooms(uid) {
+      const q = query(collection(db, "rooms"), where("ownerId", "==", uid));
+      onSnapshot(q, (snap) => {
+        const container = document.getElementById('profRoomsList');
+        if (snap.empty) {
+          container.innerHTML = '<p style="font-size:13px;color:#64748b;">Aucune salle créée pour le moment.</p>';
+          return;
+        }
+        container.innerHTML = snap.docs.map(d => {
+          const r = d.data();
+          return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="openProfRoom('${r.code}', '${escapeHtml(r.name)}')">
+            <div><strong>${escapeHtml(r.name)}</strong><br><span class="room-badge" style="margin-top:4px;">${r.code}</span></div>
+            <span style="color:var(--primary);font-weight:bold;">Ouvrir →</span>
+          </div>`;
+        }).join('');
+      });
     }
+
+    window.openProfRoom = function(code, name) {
+      currentRoomCode = code;
+      document.getElementById('profActiveRoom').classList.remove('hidden');
+      document.getElementById('activeRoomName').textContent = name;
+      document.getElementById('activeRoomCode').textContent = code;
+
+      if (unsubQuestions) unsubQuestions();
+      if (unsubPdfs) unsubPdfs();
+
+      // Écoute des questions de cette salle uniquement
+      const qRef = query(collection(db, "rooms", code, "questions"), orderBy("createdAt", "desc"));
+      unsubQuestions = onSnapshot(qRef, (snap) => {
+        const list = document.getElementById('profQuestionsList');
+        if (snap.empty) {
+          list.innerHTML = '<p style="font-size:13px;color:#64748b;">Aucune question reçue.</p>';
+          return;
+        }
+        list.innerHTML = snap.docs.map(d => {
+          const item = d.data();
+          return `<div class="card">
+            <strong>${escapeHtml(item.nom)} :</strong> ${escapeHtml(item.texte)}
+            ${item.reponse
+              ? `<div class="reply"><strong>Ta réponse :</strong> ${escapeHtml(item.reponse)}</div>`
+              : `<input type="text" id="rep-${d.id}" placeholder="Ta réponse..." style="margin-top:8px;">
+                 <button class="btn btn-success" onclick="replyQuestion('${d.id}')">Envoyer la réponse</button>`}
+          </div>`;
+        }).join('');
+      });
+
+      // Écoute des PDF
+      const pdfRef = query(collection(db, "rooms", code, "pdfs"), orderBy("createdAt", "desc"));
+      unsubPdfs = onSnapshot(pdfRef, (snap) => {
+        renderPdfList(snap, 'profPdfList');
+      });
+    };
+
+    window.replyQuestion = async function(qId) {
+      const val = document.getElementById('rep-' + qId).value.trim();
+      if (!val) return;
+      await updateDoc(doc(db, "rooms", currentRoomCode, "questions", qId), { reponse: val });
+      showToast("Réponse envoyée !");
+    };
+
+    window.uploadPdf = async function() {
+      if (!currentRoomCode) return;
+      const title = document.getElementById('pdfTitle').value.trim();
+      const fileInput = document.getElementById('pdfFile');
+      const file = fileInput.files[0];
+      if (!title || !file) return alert("Choisis un titre et un fichier PDF.");
+
+      const btn = document.getElementById('btnUploadPdf');
+      btn.disabled = true;
+      btn.textContent = "Téléversement en cours...";
+
+      try {
+        const storageRef = ref(storage, `rooms/${currentRoomCode}/${Date.now()}_${file.name}`);
+        await uploadBytes(storageRef, file);
+        const url = await getDownloadURL(storageRef);
+
+        await addDoc(collection(db, "rooms", currentRoomCode, "pdfs"), {
+          title,
+          url,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById('pdfTitle').value = '';
+        fileInput.value = '';
+        showToast("PDF ajouté à la salle !");
+      } catch (e) {
+        alert("Erreur lors de l'envoi du PDF : " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Téléverser le PDF";
+      }
+    };
+
+    function renderPdfList(snap, elementId) {
+      const el = document.getElementById(elementId);
+      if (snap.empty) {
+        el.innerHTML = '<p style="font-size:13px;color:#64748b;">Aucun PDF disponible pour le moment.</p>';
+        return;
+      }
+      el.innerHTML = snap.docs.map(d => {
+        const p = d.data();
+        return `<div class="pdf-item">
+          <span style="font-size:14px;font-weight:600;">📄 ${escapeHtml(p.title)}</span>
+          <a href="${p.url}" target="_blank">Ouvrir</a>
+        </div>`;
+      }).join('');
+    }
+
+    // ================= CÔTÉ ÉTUDIANT =================
+    window.joinRoom = async function() {
+      const code = document.getElementById('studentRoomCode').value.trim().toUpperCase();
+      if (!code) return alert("Entre le code de la salle.");
+      const snap = await getDoc(doc(db, "rooms", code));
+      if (!snap.exists()) return alert("Salle introuvable ! Vérifie le code avec ton professeur.");
+
+      currentRoomCode = code;
+      document.getElementById('joinRoomBox').classList.add('hidden');
+      document.getElementById('studentRoomArea').classList.remove('hidden');
+      document.getElementById('studentRoomTitle').textContent = `${snap.data().name} (${code})`;
+
+      if (unsubStudentPdfs) unsubStudentPdfs();
+      const pdfRef = query(collection(db, "rooms", code, "pdfs"), orderBy("createdAt", "desc"));
+      unsubStudentPdfs = onSnapshot(pdfRef, (s) => renderPdfList(s, 'studentPdfList'));
+      showToast("Salle rejointe !");
+    };
+
+    window.leaveRoom = function() {
+      currentRoomCode = null;
+      document.getElementById('joinRoomBox').classList.remove('hidden');
+      document.getElementById('studentRoomArea').classList.add('hidden');
+    };
+
+    window.sendQuestion = async function() {
+      const nom = document.getElementById('studentName').value.trim() || "Étudiant anonyme";
+      const texte = document.getElementById('studentQuestion').value.trim();
+      if (!texte) return alert("Écris une question d'abord.");
+
+      const btn = document.getElementById('btnSendQ');
+      btn.disabled = true;
+      btn.textContent = "Envoi...";
+      try {
+        await addDoc(collection(db, "rooms", currentRoomCode, "questions"), {
+          nom,
+          texte,
+          reponse: '',
+          createdAt: serverTimestamp()
+        });
+        document.getElementById('studentQuestion').value = '';
+        showToast("Question envoyée en privé au prof !");
+      } catch (e) {
+        alert("Erreur : " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Envoyer en privé au prof";
+      }
+    };
   </script>
 </body>
 </html>
