@@ -9,6 +9,8 @@
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --success: #16a34a;
+      --danger: #dc2626;
+      --warn: #d97706;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
@@ -20,7 +22,7 @@
       display: flex; justify-content: center; align-items: flex-start;
     }
     .box {
-      background: var(--card); width: 100%; max-width: 520px;
+      background: var(--card); width: 100%; max-width: 560px;
       padding: 22px; border-radius: 18px;
       box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
       animation: fadeIn 0.4s ease;
@@ -59,17 +61,31 @@
     button.btn:active { transform: scale(0.98); }
     button.btn-primary { background: var(--primary); color: white; }
     button.btn-success { background: var(--success); color: white; }
+    button.btn-warn { background: var(--warn); color: white; }
+    button.btn-danger { background: var(--danger); color: white; }
     button.btn-outline { background: #e2e8f0; color: var(--text); margin-top: 8px; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .row-actions .btn { flex: 1; min-width: 150px; }
     .card {
       background: #f8fafc; border-left: 4px solid var(--primary);
       padding: 13px; border-radius: 10px; margin-top: 12px;
       animation: popIn 0.3s ease; word-wrap: break-word;
     }
+    .card.closed { border-left-color: var(--danger); opacity: 0.92; }
     .room-badge {
       display: inline-block; background: #dbeafe; color: #1e40af;
       padding: 5px 12px; border-radius: 20px; font-weight: 700; font-size: 14px;
       letter-spacing: 1px;
     }
+    .status-open {
+      display: inline-block; background: #dcfce7; color: #166534;
+      padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    }
+    .status-closed {
+      display: inline-block; background: #fee2e2; color: #991b1b;
+      padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .reply {
       background: #dcfce7; padding: 9px; border-radius: 8px;
       margin-top: 8px; color: #166534; font-size: 14px;
@@ -91,7 +107,7 @@
 <body>
   <div class="box">
     <h1>AmphiLive</h1>
-    <div class="subtitle">Questions en direct entre étudiants et professeurs (FSJP)</div>
+    <div class="subtitle">Questions en direct, codes par séance & traçabilité (FSJP)</div>
 
     <div class="tabs">
       <button class="tab active" id="tabEtudiant" onclick="switchMode('etudiant')">Étudiant</button>
@@ -101,23 +117,34 @@
     <!-- ==================== ESPACE ÉTUDIANT ==================== -->
     <div id="viewEtudiant">
       <div id="joinRoomBox">
-        <p style="font-size:14px;color:#475569;margin-top:0;">Entre le <b>code de la salle</b> donné par le professeur :</p>
+        <p style="font-size:14px;color:#475569;margin-top:0;">Entre le <b>code du cours</b> affiché au tableau par le professeur :</p>
         <input type="text" id="studentRoomCode" placeholder="Ex: FSJP-4821" style="text-transform:uppercase;">
         <button class="btn btn-primary" onclick="joinRoom()">Rejoindre la salle</button>
       </div>
 
       <div id="studentRoomArea" class="hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div><span class="room-badge" id="studentRoomTitle"></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <span class="room-badge" id="studentRoomTitle"></span>
+            <span class="status-open" id="studentRoomStatus">Ouverte</span>
+          </div>
           <button onclick="leaveRoom()" style="border:none;background:#e2e8f0;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;">Changer</button>
         </div>
+        <div class="meta" id="studentCourseDate"></div>
 
-        <div class="section-title">Poser une question au professeur</div>
-        <p style="font-size:12px;color:#64748b;margin:0 0 8px;">Seul le professeur verra ta question.</p>
-        <input type="text" id="studentName" placeholder="Ton nom ou prénom (facultatif)">
-        <textarea id="studentQuestion" rows="3" placeholder="Écris ta question ici..."></textarea>
-        <button class="btn btn-success" id="btnSendQ" onclick="sendQuestion()">Envoyer en privé au prof</button>
-        <div id="studentStatus" style="font-size:13px;color:#16a34a;margin-top:10px;"></div>
+        <div id="studentClosedBanner" class="card closed hidden">
+          <strong>Salle fermée par le professeur.</strong>
+          <div class="meta">Le cours est terminé ou le code a expiré. Demande le nouveau code au tableau.</div>
+        </div>
+
+        <div id="studentQuestionForm">
+          <div class="section-title">Poser une question au professeur</div>
+          <p style="font-size:12px;color:#64748b;margin:0 0 8px;">Seul le professeur verra ta question (horodatée).</p>
+          <input type="text" id="studentName" placeholder="Ton nom ou prénom (facultatif)">
+          <textarea id="studentQuestion" rows="3" placeholder="Écris ta question ici..."></textarea>
+          <button class="btn btn-success" id="btnSendQ" onclick="sendQuestion()">Envoyer en privé au prof</button>
+          <div id="studentStatus" style="font-size:13px;color:#16a34a;margin-top:10px;"></div>
+        </div>
       </div>
     </div>
 
@@ -137,21 +164,34 @@
           <button onclick="profLogout()" style="border:none;background:#fee2e2;color:#b91c1c;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold;">Déconnexion</button>
         </div>
 
-        <div class="section-title">Créer une nouvelle salle</div>
+        <div class="section-title">Créer une nouvelle salle de cours</div>
         <input type="text" id="newRoomName" placeholder="Nom du cours (ex: Droit constitutionnel L1)">
-        <button class="btn btn-success" onclick="createRoom()">Créer une salle</button>
+        <button class="btn btn-success" onclick="createRoom()">Créer la salle & générer un code</button>
 
         <div class="section-title">Mes salles</div>
         <div id="profRoomsList"></div>
 
-        <div id="profActiveRoom" class="hidden" style="margin-top:15px;padding-top:10px;border-top:2px dashed #cbd5e1;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong id="activeRoomName" style="font-size:16px;"></strong>
-            <span class="room-badge" id="activeRoomCode"></span>
+        <div id="profActiveRoom" class="hidden" style="margin-top:18px;padding-top:12px;border-top:2px dashed #cbd5e1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <strong id="activeRoomName" style="font-size:17px;"></strong>
+              <div class="meta" id="activeCourseDate"></div>
+            </div>
+            <div>
+              <span class="room-badge" id="activeRoomCode"></span>
+              <span class="status-open" id="activeRoomStatus">Ouverte</span>
+            </div>
           </div>
-          <p style="font-size:12px;color:#64748b;">Donne ce code aux étudiants pour qu'ils rejoignent la salle.</p>
 
-          <div class="section-title">Questions des étudiants (visible par toi seul)</div>
+          <div class="row-actions">
+            <button class="btn btn-warn" onclick="rotateRoomCode()">Nouveau code (expirer l'ancien)</button>
+            <button class="btn btn-danger" id="btnToggleRoom" onclick="toggleRoomState()">Fermer la salle</button>
+          </div>
+
+          <div class="section-title">Historique des codes de cette salle</div>
+          <div id="profCodeHistory" class="meta"></div>
+
+          <div class="section-title">Questions des étudiants (traçabilité date & heure)</div>
           <div id="profQuestionsList"></div>
         </div>
       </div>
@@ -178,8 +218,35 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let currentRoomCode = null;
+    let activeRoomId = null;
+    let activeRoomData = null;
+    let studentRoomId = null;
+    let unsubRoomDoc = null;
     let unsubQuestions = null;
+    let unsubStudentRoom = null;
+
+    function generateCode() {
+      return "FSJP-" + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return "En cours d'enregistrement...";
+      const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleString("fr-FR", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    function formatDateOnly(ts) {
+      if (!ts) return "Aujourd'hui";
+      const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleDateString("fr-FR", {
+        weekday: "long", day: "2-digit", month: "long", year: "numeric"
+      });
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -239,21 +306,25 @@
 
     window.profLogout = () => signOut(auth);
 
-    // ================= SALLES & QUESTIONS =================
+    // ================= GESTION SALLES (PROF) =================
     window.createRoom = async function() {
       const name = document.getElementById('newRoomName').value.trim();
       if (!name) return alert("Écris le nom du cours !");
-      const code = "FSJP-" + Math.floor(1000 + Math.random() * 9000);
+      const code = generateCode();
+      const nowIso = new Date().toISOString();
+
       try {
-        await setDoc(doc(db, "rooms", code), {
-          code,
+        const refDoc = await addDoc(collection(db, "rooms"), {
           name,
           ownerId: auth.currentUser.uid,
-          createdAt: serverTimestamp()
+          activeCode: code,
+          isOpen: true,
+          courseDate: serverTimestamp(),
+          codeHistory: [{ code, issuedAt: nowIso, expiredAt: null }]
         });
         document.getElementById('newRoomName').value = '';
-        showToast("Salle créée : " + code);
-        openProfRoom(code, name);
+        showToast("Salle créée — Code : " + code);
+        openProfRoom(refDoc.id);
       } catch (e) {
         alert("Erreur : " + e.message);
       }
@@ -269,35 +340,50 @@
         }
         container.innerHTML = snap.docs.map(d => {
           const r = d.data();
-          return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="openProfRoom('${r.code}', '${escapeHtml(r.name)}')">
-            <div><strong>${escapeHtml(r.name)}</strong><br><span class="room-badge" style="margin-top:4px;">${r.code}</span></div>
+          const statusHtml = r.isOpen
+            ? `<span class="status-open">Ouverte</span>`
+            : `<span class="status-closed">Fermée</span>`;
+          return `<div class="card ${r.isOpen ? '' : 'closed'}" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="openProfRoom('${d.id}')">
+            <div>
+              <strong>${escapeHtml(r.name)}</strong> ${statusHtml}<br>
+              <span class="room-badge" style="margin-top:4px;">${escapeHtml(r.activeCode)}</span>
+              <div class="meta">Séance du ${escapeHtml(formatDateOnly(r.courseDate))}</div>
+            </div>
             <span style="color:var(--primary);font-weight:bold;">Ouvrir</span>
           </div>`;
         }).join('');
       });
     }
 
-    window.openProfRoom = function(code, name) {
-      currentRoomCode = code;
+    window.openProfRoom = function(roomId) {
+      activeRoomId = roomId;
       document.getElementById('profActiveRoom').classList.remove('hidden');
-      document.getElementById('activeRoomName').textContent = name;
-      document.getElementById('activeRoomCode').textContent = code;
 
+      if (unsubRoomDoc) unsubRoomDoc();
       if (unsubQuestions) unsubQuestions();
 
-      const qRef = query(collection(db, "rooms", code, "questions"), orderBy("createdAt", "desc"));
+      unsubRoomDoc = onSnapshot(doc(db, "rooms", roomId), (snap) => {
+        if (!snap.exists()) return;
+        activeRoomData = snap.data();
+        renderProfRoomHeader(activeRoomData);
+      });
+
+      const qRef = query(collection(db, "rooms", roomId, "questions"), orderBy("createdAt", "desc"));
       unsubQuestions = onSnapshot(qRef, (snap) => {
         const list = document.getElementById('profQuestionsList');
         if (snap.empty) {
-          list.innerHTML = '<p style="font-size:13px;color:#64748b;">Aucune question reçue.</p>';
+          list.innerHTML = '<p style="font-size:13px;color:#64748b;">Aucune question reçue pour cette salle.</p>';
           return;
         }
         list.innerHTML = snap.docs.map(d => {
           const item = d.data();
+          const qDate = formatDateTime(item.createdAt);
+          const rDate = item.repliedAt ? formatDateTime(item.repliedAt) : '';
           return `<div class="card">
             <strong>${escapeHtml(item.nom)} :</strong> ${escapeHtml(item.texte)}
+            <div class="meta">Envoyée le ${escapeHtml(qDate)} • Code utilisé : ${escapeHtml(item.codeUsed || '')}</div>
             ${item.reponse
-              ? `<div class="reply"><strong>Ta réponse :</strong> ${escapeHtml(item.reponse)}</div>`
+              ? `<div class="reply"><strong>Ta réponse :</strong> ${escapeHtml(item.reponse)}<div class="meta">Répondu le ${escapeHtml(rDate)}</div></div>`
               : `<input type="text" id="rep-${d.id}" placeholder="Ta réponse..." style="margin-top:8px;">
                  <button class="btn btn-success" onclick="replyQuestion('${d.id}')">Envoyer la réponse</button>`}
           </div>`;
@@ -305,34 +391,139 @@
       });
     };
 
+    function renderProfRoomHeader(r) {
+      document.getElementById('activeRoomName').textContent = r.name;
+      document.getElementById('activeRoomCode').textContent = r.activeCode;
+      document.getElementById('activeCourseDate').textContent = "Date du cours : " + formatDateOnly(r.courseDate);
+
+      const statusEl = document.getElementById('activeRoomStatus');
+      const toggleBtn = document.getElementById('btnToggleRoom');
+      if (r.isOpen) {
+        statusEl.className = "status-open";
+        statusEl.textContent = "Ouverte";
+        toggleBtn.textContent = "Fermer la salle";
+      } else {
+        statusEl.className = "status-closed";
+        statusEl.textContent = "Fermée";
+        toggleBtn.textContent = "Rouvrir la salle";
+      }
+
+      const history = Array.isArray(r.codeHistory) ? r.codeHistory : [];
+      document.getElementById('profCodeHistory').innerHTML = history.slice().reverse().map(h => {
+        const state = h.expiredAt ? `Expiré le ${formatDateTime(h.expiredAt)}` : "Actif (au tableau)";
+        return `• <b>${escapeHtml(h.code)}</b> — Créé le ${escapeHtml(formatDateTime(h.issuedAt))} (${escapeHtml(state)})`;
+      }).join("<br>");
+    }
+
+    window.rotateRoomCode = async function() {
+      if (!activeRoomId || !activeRoomData) return;
+      const nowIso = new Date().toISOString();
+      const newCode = generateCode();
+      const updatedHistory = (activeRoomData.codeHistory || []).map(h =>
+        h.expiredAt ? h : { ...h, expiredAt: nowIso }
+      );
+      updatedHistory.push({ code: newCode, issuedAt: nowIso, expiredAt: null });
+
+      await updateDoc(doc(db, "rooms", activeRoomId), {
+        activeCode: newCode,
+        isOpen: true,
+        courseDate: serverTimestamp(),
+        codeHistory: updatedHistory
+      });
+      showToast("Nouveau code généré : " + newCode + " (ancien expiré)");
+    };
+
+    window.toggleRoomState = async function() {
+      if (!activeRoomId || !activeRoomData) return;
+      const nextOpen = !activeRoomData.isOpen;
+      await updateDoc(doc(db, "rooms", activeRoomId), {
+        isOpen: nextOpen,
+        closedAt: nextOpen ? null : serverTimestamp()
+      });
+      showToast(nextOpen ? "Salle rouverte !" : "Salle fermée après le cours.");
+    };
+
     window.replyQuestion = async function(qId) {
       const val = document.getElementById('rep-' + qId).value.trim();
       if (!val) return;
-      await updateDoc(doc(db, "rooms", currentRoomCode, "questions", qId), { reponse: val });
+      await updateDoc(doc(db, "rooms", activeRoomId, "questions", qId), {
+        reponse: val,
+        repliedAt: serverTimestamp()
+      });
       showToast("Réponse envoyée !");
     };
 
+    // ================= CÔTÉ ÉTUDIANT =================
     window.joinRoom = async function() {
       const code = document.getElementById('studentRoomCode').value.trim().toUpperCase();
-      if (!code) return alert("Entre le code de la salle.");
-      const snap = await getDoc(doc(db, "rooms", code));
-      if (!snap.exists()) return alert("Salle introuvable ! Vérifie le code avec ton professeur.");
+      if (!code) return alert("Entre le code du cours.");
 
-      currentRoomCode = code;
+      const q = query(collection(db, "rooms"), where("activeCode", "==", code));
+      const snap = await getDocFromQuery(q);
+      if (!snap) {
+        return alert("Code invalide ou expiré. Vérifie le code actuel au tableau avec ton professeur.");
+      }
+
+      studentRoomId = snap.id;
+      const data = snap.data();
+      if (!data.isOpen) {
+        return alert("Cette salle est fermée par le professeur.");
+      }
+
       document.getElementById('joinRoomBox').classList.add('hidden');
       document.getElementById('studentRoomArea').classList.remove('hidden');
-      document.getElementById('studentRoomTitle').textContent = `${snap.data().name} (${code})`;
       document.getElementById('studentStatus').textContent = '';
+
+      if (unsubStudentRoom) unsubStudentRoom();
+      unsubStudentRoom = onSnapshot(doc(db, "rooms", studentRoomId), (docSnap) => {
+        if (!docSnap.exists()) return;
+        const r = docSnap.data();
+        const codeStillValid = r.activeCode === code && r.isOpen;
+
+        document.getElementById('studentRoomTitle').textContent = `${r.name} (${code})`;
+        document.getElementById('studentCourseDate').textContent = "Séance du " + formatDateOnly(r.courseDate);
+
+        const st = document.getElementById('studentRoomStatus');
+        if (codeStillValid) {
+          st.className = "status-open";
+          st.textContent = "Ouverte";
+          document.getElementById('studentClosedBanner').classList.add('hidden');
+          document.getElementById('studentQuestionForm').classList.remove('hidden');
+        } else {
+          st.className = "status-closed";
+          st.textContent = r.isOpen ? "Code expiré" : "Fermée";
+          document.getElementById('studentClosedBanner').classList.remove('hidden');
+          document.getElementById('studentQuestionForm').classList.add('hidden');
+        }
+      });
+
       showToast("Salle rejointe !");
     };
 
+    async function getDocFromQuery(q) {
+      const { getDocs } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+      const res = await getDocs(q);
+      return res.empty ? null : res.docs[0];
+    }
+
     window.leaveRoom = function() {
-      currentRoomCode = null;
+      studentRoomId = null;
+      if (unsubStudentRoom) unsubStudentRoom();
       document.getElementById('joinRoomBox').classList.remove('hidden');
       document.getElementById('studentRoomArea').classList.add('hidden');
     };
 
     window.sendQuestion = async function() {
+      if (!studentRoomId) return;
+      const roomSnap = await getDoc(doc(db, "rooms", studentRoomId));
+      const roomData = roomSnap.data();
+      const enteredCode = document.getElementById('studentRoomCode').value.trim().toUpperCase();
+
+      if (!roomData || !roomData.isOpen || roomData.activeCode !== enteredCode) {
+        alert("Ce code a expiré ou la salle est fermée.");
+        return;
+      }
+
       const nom = document.getElementById('studentName').value.trim() || "Étudiant anonyme";
       const texte = document.getElementById('studentQuestion').value.trim();
       if (!texte) return alert("Écris une question d'abord.");
@@ -341,14 +532,15 @@
       btn.disabled = true;
       btn.textContent = "Envoi...";
       try {
-        await addDoc(collection(db, "rooms", currentRoomCode, "questions"), {
+        await addDoc(collection(db, "rooms", studentRoomId, "questions"), {
           nom,
           texte,
           reponse: '',
+          codeUsed: enteredCode,
           createdAt: serverTimestamp()
         });
         document.getElementById('studentQuestion').value = '';
-        document.getElementById('studentStatus').textContent = "Question envoyée au professeur.";
+        document.getElementById('studentStatus').textContent = "Question envoyée avec date et heure.";
         showToast("Question envoyée en privé au prof !");
       } catch (e) {
         alert("Erreur : " + e.message);
