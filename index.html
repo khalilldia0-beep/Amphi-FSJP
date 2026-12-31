@@ -83,7 +83,8 @@
       box-shadow: 0 0 0 3px rgba(29, 143, 225, 0.18);
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; gap: 0; } }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 0; } }
     button.btn {
       width: 100%; padding: 12px; border: none; border-radius: 10px;
       font-size: 15px; font-weight: 700; cursor: pointer;
@@ -113,6 +114,11 @@
     }
     .level-badge {
       display: inline-block; background: #0f172a; color: #ffffff;
+      padding: 3px 9px; border-radius: 20px; font-weight: 700; font-size: 11px;
+      margin-left: 4px;
+    }
+    .cohort-badge {
+      display: inline-block; background: #1d8fe1; color: #ffffff;
       padding: 3px 9px; border-radius: 20px; font-weight: 700; font-size: 11px;
       margin-left: 4px;
     }
@@ -155,7 +161,7 @@
     <header class="brand-header">
       <h1>Voix d'Amphi</h1>
       <div class="motto">Lux Mea Lex</div>
-      <div class="subtitle">Sciences Juridiques &amp; Sciences Politiques (L1 à L3) — FSJP / UCAD</div>
+      <div class="subtitle">Sciences Juridiques (L1 A/B à L3) &amp; Sciences Politiques (L1 à L3) — FSJP / UCAD</div>
     </header>
 
     <div class="net-bar" id="netBar">
@@ -171,26 +177,33 @@
     <!-- ==================== ESPACE ÉTUDIANT ==================== -->
     <div id="viewEtudiant">
       <div id="joinRoomBox">
-        <p style="font-size:14px;color:#475569;margin-top:0;">Sélectionne ta <b>filière</b>, ton <b>niveau</b> puis entre le <b>code du cours</b> :</p>
+        <p style="font-size:14px;color:#475569;margin-top:0;">Sélectionne ta <b>filière</b>, ton <b>niveau</b> (et ta cohorte en L1 SJ), puis entre le <b>code du cours</b> :</p>
         <div class="grid-2">
           <div>
             <label class="filter-label" for="studentTrack">Filière</label>
-            <select id="studentTrack">
+            <select id="studentTrack" onchange="toggleStudentCohort()">
               <option value="Sciences Juridiques">Sciences Juridiques</option>
               <option value="Sciences Politiques">Sciences Politiques</option>
             </select>
           </div>
           <div>
             <label class="filter-label" for="studentLevel">Niveau</label>
-            <select id="studentLevel">
+            <select id="studentLevel" onchange="toggleStudentCohort()">
               <option value="L1">Licence 1 (L1)</option>
               <option value="L2">Licence 2 (L2)</option>
               <option value="L3">Licence 3 (L3)</option>
             </select>
           </div>
         </div>
+        <div id="studentCohortWrap">
+          <label class="filter-label" for="studentCohort">Cohorte (Sciences Juridiques L1)</label>
+          <select id="studentCohort">
+            <option value="Cohorte A">Cohorte A</option>
+            <option value="Cohorte B">Cohorte B</option>
+          </select>
+        </div>
         <label class="filter-label" for="studentRoomCode">Code du cours (au tableau)</label>
-        <input type="text" id="studentRoomCode" placeholder="Ex: SJ-L1-4821" maxlength="16" style="text-transform:uppercase;">
+        <input type="text" id="studentRoomCode" placeholder="Ex: SJ-L1-A-4821" maxlength="20" style="text-transform:uppercase;">
         <button class="btn btn-primary" id="btnJoinRoom" onclick="joinRoom()">Rejoindre la salle</button>
       </div>
 
@@ -199,6 +212,7 @@
           <div>
             <span class="room-badge" id="studentRoomTitle"></span>
             <span class="level-badge" id="studentRoomBadge"></span>
+            <span class="cohort-badge hidden" id="studentCohortBadge"></span>
             <span class="status-open" id="studentRoomStatus">Ouverte</span>
           </div>
           <button onclick="leaveRoom()" style="border:none;background:#e2e8f0;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;">Changer</button>
@@ -241,35 +255,47 @@
         <div class="grid-2">
           <div>
             <label class="filter-label" for="newRoomTrack">Filière</label>
-            <select id="newRoomTrack">
+            <select id="newRoomTrack" onchange="toggleNewRoomCohort()">
               <option value="Sciences Juridiques">Sciences Juridiques</option>
               <option value="Sciences Politiques">Sciences Politiques</option>
             </select>
           </div>
           <div>
             <label class="filter-label" for="newRoomLevel">Niveau</label>
-            <select id="newRoomLevel">
+            <select id="newRoomLevel" onchange="toggleNewRoomCohort()">
               <option value="L1">Licence 1 (L1)</option>
               <option value="L2">Licence 2 (L2)</option>
               <option value="L3">Licence 3 (L3)</option>
             </select>
           </div>
         </div>
+        <div id="newRoomCohortWrap">
+          <label class="filter-label" for="newRoomCohort">Cohorte (Sciences Juridiques L1)</label>
+          <select id="newRoomCohort">
+            <option value="Cohorte A">Cohorte A</option>
+            <option value="Cohorte B">Cohorte B</option>
+          </select>
+        </div>
         <input type="text" id="newRoomName" maxlength="120" placeholder="Nom du cours (ex: Droit constitutionnel)">
         <button class="btn btn-success" id="btnCreateRoom" onclick="createRoom()">Créer la salle &amp; générer un code</button>
 
-        <div class="section-title">Mes salles (filtrer par filière / niveau)</div>
-        <div class="grid-2">
+        <div class="section-title">Mes salles (filtrer par filière / niveau / cohorte)</div>
+        <div class="grid-3">
           <select id="profFilterTrack" onchange="renderProfRoomsList()">
-            <option value="ALL">Toutes les filières</option>
+            <option value="ALL">Toutes filières</option>
             <option value="Sciences Juridiques">Sciences Juridiques</option>
             <option value="Sciences Politiques">Sciences Politiques</option>
           </select>
           <select id="profFilterLevel" onchange="renderProfRoomsList()">
-            <option value="ALL">Tous les niveaux (L1-L3)</option>
-            <option value="L1">Licence 1 (L1)</option>
-            <option value="L2">Licence 2 (L2)</option>
-            <option value="L3">Licence 3 (L3)</option>
+            <option value="ALL">Tous niveaux</option>
+            <option value="L1">L1</option>
+            <option value="L2">L2</option>
+            <option value="L3">L3</option>
+          </select>
+          <select id="profFilterCohort" onchange="renderProfRoomsList()">
+            <option value="ALL">Toutes cohortes</option>
+            <option value="Cohorte A">Cohorte A</option>
+            <option value="Cohorte B">Cohorte B</option>
           </select>
         </div>
         <div id="profRoomsList"></div>
@@ -279,6 +305,7 @@
             <div>
               <strong id="activeRoomName" style="font-size:17px;"></strong>
               <span class="level-badge" id="activeRoomTrackLevel"></span>
+              <span class="cohort-badge hidden" id="activeRoomCohortBadge"></span>
               <div class="meta" id="activeCourseDate"></div>
             </div>
             <div>
@@ -336,6 +363,29 @@
     let unsubQuestions = null;
     let unsubStudentRoom = null;
 
+    function requiresCohort(track, level) {
+      return track === "Sciences Juridiques" && level === "L1";
+    }
+
+    window.toggleStudentCohort = function() {
+      const trk = document.getElementById('studentTrack').value;
+      const lvl = document.getElementById('studentLevel').value;
+      const wrap = document.getElementById('studentCohortWrap');
+      wrap.classList.toggle('hidden', !requiresCohort(trk, lvl));
+      document.getElementById('studentRoomCode').placeholder = requiresCohort(trk, lvl)
+        ? "Ex: SJ-L1-A-4821"
+        : `Ex: ${trackShort(trk)}-${lvl}-4821`;
+    };
+
+    window.toggleNewRoomCohort = function() {
+      const trk = document.getElementById('newRoomTrack').value;
+      const lvl = document.getElementById('newRoomLevel').value;
+      document.getElementById('newRoomCohortWrap').classList.toggle('hidden', !requiresCohort(trk, lvl));
+    };
+
+    toggleStudentCohort();
+    toggleNewRoomCohort();
+
     function updateNetworkUI() {
       const bar = document.getElementById('netBar');
       const txt = document.getElementById('netStatusText');
@@ -355,9 +405,16 @@
       return track === "Sciences Politiques" ? "SP" : "SJ";
     }
 
-    function generateCode(track, level) {
+    function cohortShort(cohort) {
+      if (cohort === "Cohorte A") return "A";
+      if (cohort === "Cohorte B") return "B";
+      return "";
+    }
+
+    function generateCode(track, level, cohort) {
       const n = Math.floor(1000 + Math.random() * 9000);
-      return `${trackShort(track)}-${level}-${n}`;
+      const c = requiresCohort(track, level) ? cohortShort(cohort) : "";
+      return c ? `${trackShort(track)}-${level}-${c}-${n}` : `${trackShort(track)}-${level}-${n}`;
     }
 
     function formatDateTime(ts) {
@@ -471,17 +528,19 @@
       if (!auth.currentUser) return;
       const track = document.getElementById('newRoomTrack').value;
       const level = document.getElementById('newRoomLevel').value;
+      const cohort = requiresCohort(track, level) ? document.getElementById('newRoomCohort').value : "";
       const name = document.getElementById('newRoomName').value.trim();
       if (!name) return alert("Écris le nom du cours.");
       const btn = document.getElementById('btnCreateRoom');
       btn.disabled = true;
       try {
-        const code = generateCode(track, level);
+        const code = generateCode(track, level, cohort);
         const nowIso = new Date().toISOString();
         const refDoc = await addDoc(collection(db, "rooms"), {
           name,
           track,
           level,
+          cohort,
           ownerId: auth.currentUser.uid,
           activeCode: code,
           isOpen: true,
@@ -489,7 +548,7 @@
           codeHistory: [{ code, issuedAt: nowIso, expiredAt: null }]
         });
         document.getElementById('newRoomName').value = '';
-        showToast(`Salle créée (${level}) — Code : ${code}`);
+        showToast(`Salle créée (${level}${cohort ? ' ' + cohort : ''}) — Code : ${code}`);
         openProfRoom(refDoc.id);
       } catch (e) {
         alert("Erreur création salle : " + (e.message || e));
@@ -511,12 +570,17 @@
     window.renderProfRoomsList = function() {
       const fTrack = document.getElementById('profFilterTrack').value;
       const fLevel = document.getElementById('profFilterLevel').value;
+      const fCohort = document.getElementById('profFilterCohort').value;
       const container = document.getElementById('profRoomsList');
 
       const filtered = profRoomsCache.filter(r => {
-        const okTrack = fTrack === "ALL" || (r.track || "Sciences Juridiques") === fTrack;
-        const okLevel = fLevel === "ALL" || (r.level || "L1") === fLevel;
-        return okTrack && okLevel;
+        const trk = r.track || "Sciences Juridiques";
+        const lvl = r.level || "L1";
+        const coh = r.cohort || "";
+        const okTrack = fTrack === "ALL" || trk === fTrack;
+        const okLevel = fLevel === "ALL" || lvl === fLevel;
+        const okCohort = fCohort === "ALL" || coh === fCohort;
+        return okTrack && okLevel && okCohort;
       });
 
       if (filtered.length === 0) {
@@ -530,13 +594,15 @@
           : `<span class="status-closed">Fermée</span>`;
         const trk = r.track || "Sciences Juridiques";
         const lvl = r.level || "L1";
+        const cohHtml = r.cohort ? `<span class="cohort-badge">${escapeHtml(r.cohort)}</span>` : "";
         return `<div class="card ${r.isOpen ? '' : 'closed'}" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="openProfRoom('${r.id}')">
           <div>
             <strong>${escapeHtml(r.name)}</strong>
             <span class="level-badge">${escapeHtml(trackShort(trk))} • ${escapeHtml(lvl)}</span>
+            ${cohHtml}
             ${statusHtml}<br>
             <span class="room-badge" style="margin-top:5px;">${escapeHtml(r.activeCode)}</span>
-            <div class="meta">${escapeHtml(trk)} — Séance du ${escapeHtml(formatDateOnly(r.courseDate))}</div>
+            <div class="meta">${escapeHtml(trk)}${r.cohort ? ' • ' + escapeHtml(r.cohort) : ''} — Séance du ${escapeHtml(formatDateOnly(r.courseDate))}</div>
           </div>
           <span style="color:var(--ucad-deep);font-weight:bold;">Ouvrir</span>
         </div>`;
@@ -575,4 +641,251 @@
             <strong>${escapeHtml(item.nom)} :</strong> ${escapeHtml(item.texte)}
             <div class="meta">Envoyée le ${escapeHtml(qDate)} • Code : ${escapeHtml(item.codeUsed || '')}</div>
             ${item.reponse
-              ? `<div class="reply"><strong>Ta réponse :</strong> ${escapeHtml(item.reponse)}
+              ? `<div class="reply"><strong>Ta réponse :</strong> ${escapeHtml(item.reponse)}<div class="meta">Répondu le ${escapeHtml(rDate)}</div></div>`
+              : `<input type="text" id="rep-${item.id}" maxlength="1000" placeholder="Ta réponse..." style="margin-top:8px;">
+                 <button class="btn btn-success" onclick="replyQuestion('${item.id}')">Envoyer la réponse</button>`}
+          </div>`;
+        }).join('');
+      }, (err) => {
+        alert("Erreur lecture questions : " + err.message);
+      });
+    };
+
+    function renderProfRoomHeader(r) {
+      const trk = r.track || "Sciences Juridiques";
+      const lvl = r.level || "L1";
+      document.getElementById('activeRoomName').textContent = r.name;
+      document.getElementById('activeRoomTrackLevel').textContent = `${trk} • ${lvl}`;
+      const cohBadge = document.getElementById('activeRoomCohortBadge');
+      if (r.cohort) {
+        cohBadge.textContent = r.cohort;
+        cohBadge.classList.remove('hidden');
+      } else {
+        cohBadge.classList.add('hidden');
+      }
+      document.getElementById('activeRoomCode').textContent = r.activeCode;
+      document.getElementById('activeCourseDate').textContent = "Date du cours : " + formatDateOnly(r.courseDate);
+
+      const statusEl = document.getElementById('activeRoomStatus');
+      const toggleBtn = document.getElementById('btnToggleRoom');
+      if (r.isOpen) {
+        statusEl.className = "status-open";
+        statusEl.textContent = "Ouverte";
+        toggleBtn.textContent = "Fermer la salle";
+      } else {
+        statusEl.className = "status-closed";
+        statusEl.textContent = "Fermée";
+        toggleBtn.textContent = "Rouvrir la salle";
+      }
+
+      const history = Array.isArray(r.codeHistory) ? r.codeHistory : [];
+      document.getElementById('profCodeHistory').innerHTML = history.slice().reverse().map(h => {
+        const state = h.expiredAt ? `Expiré le ${formatDateTime(h.expiredAt)}` : "Actif (au tableau)";
+        return `• <b>${escapeHtml(h.code)}</b> — Créé le ${escapeHtml(formatDateTime(h.issuedAt))} (${escapeHtml(state)})`;
+      }).join("<br>");
+    }
+
+    window.rotateRoomCode = async function() {
+      if (!activeRoomId || !activeRoomData) return;
+      const nowIso = new Date().toISOString();
+      const newCode = generateCode(
+        activeRoomData.track || "Sciences Juridiques",
+        activeRoomData.level || "L1",
+        activeRoomData.cohort || ""
+      );
+      const updatedHistory = (activeRoomData.codeHistory || []).map(h =>
+        h.expiredAt ? h : { ...h, expiredAt: nowIso }
+      );
+      updatedHistory.push({ code: newCode, issuedAt: nowIso, expiredAt: null });
+
+      try {
+        await updateDoc(doc(db, "rooms", activeRoomId), {
+          activeCode: newCode,
+          isOpen: true,
+          courseDate: serverTimestamp(),
+          codeHistory: updatedHistory
+        });
+        showToast("Nouveau code : " + newCode);
+      } catch (e) {
+        alert("Erreur rotation code : " + e.message);
+      }
+    };
+
+    window.toggleRoomState = async function() {
+      if (!activeRoomId || !activeRoomData) return;
+      const nextOpen = !activeRoomData.isOpen;
+      try {
+        await updateDoc(doc(db, "rooms", activeRoomId), {
+          isOpen: nextOpen,
+          closedAt: nextOpen ? null : serverTimestamp()
+        });
+        showToast(nextOpen ? "Salle rouverte." : "Salle fermée.");
+      } catch (e) {
+        alert("Erreur état salle : " + e.message);
+      }
+    };
+
+    window.replyQuestion = async function(qId) {
+      const input = document.getElementById('rep-' + qId);
+      const val = (input?.value || '').trim();
+      if (!val) return;
+      try {
+        await updateDoc(doc(db, "rooms", activeRoomId, "questions", qId), {
+          reponse: val,
+          repliedAt: serverTimestamp()
+        });
+        showToast("Réponse enregistrée.");
+      } catch (e) {
+        alert("Erreur réponse : " + e.message);
+      }
+    };
+
+    window.exportQuestionsCsv = function() {
+      if (!activeRoomData || activeQuestionsCache.length === 0) {
+        return alert("Aucune question à exporter.");
+      }
+      const csvCell = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+      const rows = [
+        ["Filiere", "Niveau", "Cohorte", "Cours", "Code", "Etudiant", "Question", "Date_Question", "Reponse", "Date_Reponse"].map(csvCell).join(";")
+      ];
+      activeQuestionsCache.forEach(q => {
+        rows.push([
+          activeRoomData.track || "Sciences Juridiques",
+          activeRoomData.level || "L1",
+          activeRoomData.cohort || "",
+          activeRoomData.name,
+          q.codeUsed || activeRoomData.activeCode,
+          q.nom,
+          q.texte,
+          formatDateTime(q.createdAt),
+          q.reponse,
+          q.repliedAt ? formatDateTime(q.repliedAt) : ""
+        ].map(csvCell).join(";"));
+      });
+      const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `voix-amphi-${activeRoomData.activeCode}-${Date.now()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Export CSV téléchargé.");
+    };
+
+    window.joinRoom = async function() {
+      const selectedTrack = document.getElementById('studentTrack').value;
+      const selectedLevel = document.getElementById('studentLevel').value;
+      const selectedCohort = requiresCohort(selectedTrack, selectedLevel) ? document.getElementById('studentCohort').value : "";
+      const code = document.getElementById('studentRoomCode').value.trim().toUpperCase();
+      if (!code) return alert("Entre le code du cours.");
+      const btn = document.getElementById('btnJoinRoom');
+      btn.disabled = true;
+      try {
+        const q = query(collection(db, "rooms"), where("activeCode", "==", code));
+        const res = await getDocs(q);
+        if (res.empty) return alert("Code invalide ou expiré.");
+
+        const snap = res.docs[0];
+        const data = snap.data();
+        if (!data.isOpen) return alert("Cette salle est fermée par le professeur.");
+
+        const roomTrack = data.track || "Sciences Juridiques";
+        const roomLevel = data.level || "L1";
+        const roomCohort = data.cohort || "";
+        if (roomTrack !== selectedTrack || roomLevel !== selectedLevel || (requiresCohort(roomTrack, roomLevel) && roomCohort && roomCohort !== selectedCohort)) {
+          return alert(`Ce code appartient à : ${roomTrack} (${roomLevel}${roomCohort ? ' - ' + roomCohort : ''}). Vérifie ta filière, ton niveau et ta cohorte.`);
+        }
+
+        studentRoomId = snap.id;
+        studentEnteredCode = code;
+        document.getElementById('joinRoomBox').classList.add('hidden');
+        document.getElementById('studentRoomArea').classList.remove('hidden');
+        document.getElementById('studentStatus').textContent = '';
+
+        if (unsubStudentRoom) unsubStudentRoom();
+        unsubStudentRoom = onSnapshot(doc(db, "rooms", studentRoomId), (docSnap) => {
+          if (!docSnap.exists()) return;
+          const r = docSnap.data();
+          const codeStillValid = r.activeCode === studentEnteredCode && r.isOpen;
+
+          document.getElementById('studentRoomTitle').textContent = `${r.name} (${studentEnteredCode})`;
+          document.getElementById('studentRoomBadge').textContent = `${trackShort(r.track || "Sciences Juridiques")} • ${r.level || "L1"}`;
+          const sCoh = document.getElementById('studentCohortBadge');
+          if (r.cohort) {
+            sCoh.textContent = r.cohort;
+            sCoh.classList.remove('hidden');
+          } else {
+            sCoh.classList.add('hidden');
+          }
+          document.getElementById('studentCourseDate').textContent = `${r.track || "Sciences Juridiques"}${r.cohort ? ' • ' + r.cohort : ''} — Séance du ${formatDateOnly(r.courseDate)}`;
+
+          const st = document.getElementById('studentRoomStatus');
+          if (codeStillValid) {
+            st.className = "status-open";
+            st.textContent = "Ouverte";
+            document.getElementById('studentClosedBanner').classList.add('hidden');
+            document.getElementById('studentQuestionForm').classList.remove('hidden');
+          } else {
+            st.className = "status-closed";
+            st.textContent = r.isOpen ? "Code expiré" : "Fermée";
+            document.getElementById('studentClosedBanner').classList.remove('hidden');
+            document.getElementById('studentQuestionForm').classList.add('hidden');
+          }
+        });
+        showToast("Salle rejointe.");
+      } catch (e) {
+        alert("Erreur connexion salle : " + e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.leaveRoom = function() {
+      studentRoomId = null;
+      studentEnteredCode = null;
+      if (unsubStudentRoom) { unsubStudentRoom(); unsubStudentRoom = null; }
+      document.getElementById('joinRoomBox').classList.remove('hidden');
+      document.getElementById('studentRoomArea').classList.add('hidden');
+    };
+
+    window.sendQuestion = async function() {
+      if (!studentRoomId || !studentEnteredCode) return;
+      if (Date.now() - lastSendAt < 3000) return alert("Attends 3 secondes avant d'envoyer une autre question.");
+
+      const nom = (document.getElementById('studentName').value.trim() || "Étudiant anonyme").slice(0, 80);
+      const texte = document.getElementById('studentQuestion').value.trim();
+      if (!texte) return alert("Écris une question d'abord.");
+
+      const btn = document.getElementById('btnSendQ');
+      btn.disabled = true;
+      btn.textContent = "Envoi...";
+
+      try {
+        const roomSnap = await getDoc(doc(db, "rooms", studentRoomId));
+        const roomData = roomSnap.data();
+        if (!roomData || !roomData.isOpen || roomData.activeCode !== studentEnteredCode) {
+          alert("Ce code a expiré ou la salle est fermée.");
+          return;
+        }
+
+        await addDoc(collection(db, "rooms", studentRoomId, "questions"), {
+          nom,
+          texte,
+          reponse: '',
+          codeUsed: studentEnteredCode,
+          createdAt: serverTimestamp()
+        });
+        lastSendAt = Date.now();
+        document.getElementById('studentQuestion').value = '';
+        document.getElementById('studentStatus').textContent = "Question envoyée en privé (horodatée).";
+        showToast("Question envoyée.");
+      } catch (e) {
+        alert("Envoi impossible (vérifie le code ou le réseau) : " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Envoyer en privé au prof";
+      }
+    };
+  </script>
+</body>
+</html>
