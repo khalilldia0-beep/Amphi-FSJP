@@ -11,322 +11,541 @@
       --ucad-deep: #0b4f8a;
       --ucad-ink: #0f172a;
       --ucad-ice: #e8f4fd;
+      --surface: #f8fbff;
       --success: #15803d;
       --danger: #dc2626;
       --warn: #d97706;
       --card: #ffffff;
+      --border: #dbeafe;
       --muted: #475569;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; }
     body {
       background:
-        radial-gradient(circle at top, rgba(29, 143, 225, 0.24), transparent 55%),
-        linear-gradient(160deg, #0b4f8a 0%, #1d8fe1 42%, #eef6fc 100%);
-      margin: 0; padding: 16px; min-height: 100vh;
-      display: flex; justify-content: center; align-items: flex-start;
+        radial-gradient(circle at 15% 0%, rgba(29, 143, 225, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(11, 79, 138, 0.35), transparent 50%),
+        linear-gradient(160deg, #07335a 0%, #0b4f8a 45%, #e6f2fc 100%);
+      margin: 0;
+      padding: 24px 16px 40px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      color: var(--ucad-ink);
     }
-    .box {
-      background: var(--card); width: 100%; max-width: 600px;
-      padding: 24px; border-radius: 20px;
-      border: 1px solid rgba(11, 79, 138, 0.16);
-      box-shadow: 0 18px 40px rgba(11, 79, 138, 0.25);
-      animation: fadeIn 0.45s ease;
+    .shell {
+      width: 100%;
+      max-width: 980px;
+      background: var(--card);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 28px 70px rgba(7, 30, 56, 0.38);
       overflow: hidden;
+      animation: fadeIn 0.45s ease;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.97); }
-      to { opacity: 1; transform: scale(1); }
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .brand-header {
-      background: linear-gradient(135deg, var(--ucad-ink) 0%, var(--ucad-deep) 55%, var(--ucad-blue) 100%);
+      background: linear-gradient(135deg, #071b2e 0%, var(--ucad-deep) 52%, var(--ucad-blue) 100%);
       color: #ffffff;
-      margin: -24px -24px 20px;
-      padding: 24px 20px;
-      text-align: center;
-      border-bottom: 4px solid #ffffff;
+      padding: 36px 32px 30px;
+      border-bottom: 4px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
     }
-    h1 { margin: 0; font-size: 26px; letter-spacing: 0.4px; }
-    .motto { font-size: 11px; text-transform: uppercase; letter-spacing: 2.2px; opacity: 0.92; margin-top: 6px; }
-    .subtitle { font-size: 13px; opacity: 0.95; margin-top: 6px; }
+    .brand-copy h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 38px);
+      letter-spacing: 0.4px;
+      font-weight: 800;
+    }
+    .motto {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      opacity: 0.9;
+      margin-top: 6px;
+      font-weight: 700;
+    }
+    .subtitle {
+      font-size: 15px;
+      opacity: 0.95;
+      margin-top: 8px;
+      max-width: 620px;
+    }
+    .header-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .content {
+      padding: 26px 30px 32px;
+    }
+    @media (max-width: 640px) {
+      .content { padding: 18px 16px 24px; }
+      .brand-header { padding: 26px 20px 22px; }
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
     .net-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; padding: 7px 12px; border-radius: 10px;
-      margin-bottom: 14px; background: #dcfce7; color: #166534; font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+    }
+    .net-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22);
     }
     .net-bar.offline { background: #fee2e2; color: #991b1b; }
+    .net-bar.offline .net-dot { background: #dc2626; box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.2); }
     .tabs {
-      display: flex; gap: 8px; margin-bottom: 18px;
-      background: var(--ucad-ice); padding: 5px; border-radius: 12px;
-      border: 1px solid rgba(29, 143, 225, 0.22);
+      display: flex;
+      gap: 8px;
+      background: var(--ucad-ice);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      min-width: 280px;
+      flex: 1;
+      max-width: 440px;
     }
     .tab {
-      flex: 1; padding: 10px; border: none; border-radius: 9px;
-      background: transparent; font-weight: 700; cursor: pointer;
-      color: var(--ucad-deep); transition: all 0.25s ease;
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      color: var(--ucad-deep);
+      transition: all 0.22s ease;
     }
     .tab.active {
       background: linear-gradient(135deg, var(--ucad-deep), var(--ucad-blue));
-      color: #ffffff; box-shadow: 0 4px 12px rgba(11, 79, 138, 0.3);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(11, 79, 138, 0.28);
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .prof-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .prof-grid { grid-template-columns: 1fr; }
+    }
+    .auth-card {
+      max-width: 480px;
+      margin: 12px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    .student-card {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    label.filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ucad-deep);
+      margin-bottom: 6px;
+      display: block;
     }
     input, textarea, select {
-      width: 100%; padding: 12px 14px; margin-bottom: 10px;
-      border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px;
-      background: #ffffff; color: var(--ucad-ink);
+      width: 100%;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 15px;
+      background: #ffffff;
+      color: var(--ucad-ink);
       transition: border 0.2s, box-shadow 0.2s;
     }
     input:focus, textarea:focus, select:focus {
-      outline: none; border-color: var(--ucad-blue);
-      box-shadow: 0 0 0 3px rgba(29, 143, 225, 0.18);
+      outline: none;
+      border-color: var(--ucad-blue);
+      box-shadow: 0 0 0 4px rgba(29, 143, 225, 0.16);
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    @media (max-width: 480px) { .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 0; } }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 560px) { .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 0; } }
     button.btn {
-      width: 100%; padding: 12px; border: none; border-radius: 10px;
-      font-size: 15px; font-weight: 700; cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s;
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s, box-shadow 0.2s;
     }
     button.btn:disabled { opacity: 0.55; cursor: not-allowed; }
     button.btn:active:not(:disabled) { transform: scale(0.98); }
-    button.btn-primary { background: linear-gradient(135deg, var(--ucad-deep), var(--ucad-blue)); color: #fff; }
+    button.btn-primary { background: linear-gradient(135deg, var(--ucad-deep), var(--ucad-blue)); color: #fff; box-shadow: 0 6px 16px rgba(11, 79, 138, 0.22); }
     button.btn-success { background: var(--success); color: #fff; }
     button.btn-warn { background: var(--warn); color: #fff; }
     button.btn-danger { background: var(--danger); color: #fff; }
-    button.btn-outline { background: var(--ucad-ice); color: var(--ucad-ink); margin-top: 8px; }
-    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .row-actions .btn { flex: 1; min-width: 140px; }
+    button.btn-outline { background: var(--ucad-ice); color: var(--ucad-ink); border: 1px solid var(--border); }
+    .row-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .row-actions .btn { flex: 1; min-width: 150px; }
     .card {
-      background: #f8fbff; border-left: 4px solid var(--ucad-blue);
-      padding: 13px; border-radius: 10px; margin-top: 12px;
-      animation: popIn 0.3s ease; word-wrap: break-word;
-      border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+      background: #ffffff;
+      border-left: 5px solid var(--ucad-blue);
+      padding: 15px 16px;
+      border-radius: 14px;
+      margin-top: 12px;
+      animation: popIn 0.28s ease;
+      word-wrap: break-word;
+      border-top: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
     }
-    .card.closed { border-left-color: var(--danger); opacity: 0.92; }
+    .card.closed { border-left-color: var(--danger); opacity: 0.94; }
+    .code-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ucad-ice);
+      color: var(--ucad-deep);
+      border: 1.5px solid rgba(29, 143, 225, 0.4);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+    .copy-btn {
+      border: none;
+      background: var(--ucad-deep);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
     .room-badge {
-      display: inline-block; background: var(--ucad-ice); color: var(--ucad-deep);
+      display: inline-block;
+      background: var(--ucad-ice);
+      color: var(--ucad-deep);
       border: 1px solid rgba(29, 143, 225, 0.35);
-      padding: 4px 10px; border-radius: 20px; font-weight: 700; font-size: 13px;
-      letter-spacing: 0.6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
     }
     .level-badge {
-      display: inline-block; background: #0f172a; color: #ffffff;
-      padding: 3px 9px; border-radius: 20px; font-weight: 700; font-size: 11px;
-      margin-left: 4px;
+      display: inline-block;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      margin-left: 5px;
     }
     .cohort-badge {
-      display: inline-block; background: #1d8fe1; color: #ffffff;
-      padding: 3px 9px; border-radius: 20px; font-weight: 700; font-size: 11px;
-      margin-left: 4px;
+      display: inline-block;
+      background: var(--ucad-blue);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      margin-left: 5px;
     }
-    .status-open {
-      display: inline-block; background: #dcfce7; color: #166534;
-      padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700;
-      margin-left: 4px;
+    .status-open, .status-closed {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 5px;
     }
-    .status-closed {
-      display: inline-block; background: #fee2e2; color: #991b1b;
-      padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700;
-      margin-left: 4px;
-    }
-    .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .status-open { background: #dcfce7; color: #166534; }
+    .status-closed { background: #fee2e2; color: #991b1b; }
+    .meta { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
     .reply {
-      background: #dcfce7; padding: 9px; border-radius: 8px;
-      margin-top: 8px; color: #166534; font-size: 14px;
+      background: #dcfce7;
+      padding: 11px 13px;
+      border-radius: 10px;
+      margin-top: 10px;
+      color: #166534;
+      font-size: 14px;
     }
     .section-title {
-      font-size: 15px; font-weight: 700; color: var(--ucad-deep);
-      margin: 18px 0 8px; padding-bottom: 5px; border-bottom: 2px solid var(--ucad-ice);
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ucad-deep);
+      margin: 20px 0 10px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid var(--ucad-ice);
     }
-    .filter-label {
-      font-size: 12px; font-weight: 700; color: var(--ucad-deep);
-      margin-bottom: 4px; display: block;
+    .section-title:first-child { margin-top: 0; }
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
     }
     .hidden { display: none; }
     .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: var(--ucad-ink); color: #ffffff; padding: 10px 20px;
-      border-radius: 30px; font-size: 14px; font-weight: 600;
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ucad-ink);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
       border: 1px solid var(--ucad-blue);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); z-index: 999;
-      animation: fadeIn 0.3s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      z-index: 999;
+      animation: fadeIn 0.25s ease;
     }
   </style>
 </head>
 <body>
-  <div class="box">
+  <div class="shell">
     <header class="brand-header">
-      <h1>Voix d'Amphi</h1>
-      <div class="motto">Lux Mea Lex</div>
-      <div class="subtitle">Sciences Juridiques (L1 A/B à L3) &amp; Sciences Politiques (L1 à L3) — FSJP / UCAD</div>
+      <div class="brand-copy">
+        <h1>Voix d'Amphi</h1>
+        <div class="motto">Lux Mea Lex</div>
+        <div class="subtitle">Sciences Juridiques (L1 A/B à L3) &amp; Sciences Politiques (L1 à L3) — FSJP / UCAD</div>
+      </div>
+      <div class="header-pill">Questions privées • Codes par séance</div>
     </header>
 
-    <div class="net-bar" id="netBar">
-      <span id="netStatusText">Connexion active</span>
-      <span id="questionCounter" class="hidden">0 question</span>
-    </div>
-
-    <div class="tabs">
-      <button class="tab active" id="tabEtudiant" onclick="switchMode('etudiant')">Étudiant</button>
-      <button class="tab" id="tabProf" onclick="switchMode('prof')">Professeur</button>
-    </div>
-
-    <!-- ==================== ESPACE ÉTUDIANT ==================== -->
-    <div id="viewEtudiant">
-      <div id="joinRoomBox">
-        <p style="font-size:14px;color:#475569;margin-top:0;">Sélectionne ta <b>filière</b>, ton <b>niveau</b> (et ta cohorte en L1 SJ), puis entre le <b>code du cours</b> :</p>
-        <div class="grid-2">
-          <div>
-            <label class="filter-label" for="studentTrack">Filière</label>
-            <select id="studentTrack" onchange="toggleStudentCohort()">
-              <option value="Sciences Juridiques">Sciences Juridiques</option>
-              <option value="Sciences Politiques">Sciences Politiques</option>
-            </select>
-          </div>
-          <div>
-            <label class="filter-label" for="studentLevel">Niveau</label>
-            <select id="studentLevel" onchange="toggleStudentCohort()">
-              <option value="L1">Licence 1 (L1)</option>
-              <option value="L2">Licence 2 (L2)</option>
-              <option value="L3">Licence 3 (L3)</option>
-            </select>
-          </div>
-        </div>
-        <div id="studentCohortWrap">
-          <label class="filter-label" for="studentCohort">Cohorte (Sciences Juridiques L1)</label>
-          <select id="studentCohort">
-            <option value="Cohorte A">Cohorte A</option>
-            <option value="Cohorte B">Cohorte B</option>
-          </select>
-        </div>
-        <label class="filter-label" for="studentRoomCode">Code du cours (au tableau)</label>
-        <input type="text" id="studentRoomCode" placeholder="Ex: SJ-L1-A-4821" maxlength="20" style="text-transform:uppercase;">
-        <button class="btn btn-primary" id="btnJoinRoom" onclick="joinRoom()">Rejoindre la salle</button>
-      </div>
-
-      <div id="studentRoomArea" class="hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div>
-            <span class="room-badge" id="studentRoomTitle"></span>
-            <span class="level-badge" id="studentRoomBadge"></span>
-            <span class="cohort-badge hidden" id="studentCohortBadge"></span>
-            <span class="status-open" id="studentRoomStatus">Ouverte</span>
-          </div>
-          <button onclick="leaveRoom()" style="border:none;background:#e2e8f0;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;">Changer</button>
-        </div>
-        <div class="meta" id="studentCourseDate"></div>
-
-        <div id="studentClosedBanner" class="card closed hidden">
-          <strong>Salle fermée par le professeur.</strong>
-          <div class="meta">Le cours est terminé ou le code a expiré. Demande le nouveau code au tableau.</div>
+    <div class="content">
+      <div class="top-bar">
+        <div class="tabs">
+          <button class="tab active" id="tabEtudiant" onclick="switchMode('etudiant')">Étudiant</button>
+          <button class="tab" id="tabProf" onclick="switchMode('prof')">Professeur</button>
         </div>
 
-        <div id="studentQuestionForm">
-          <div class="section-title">Poser une question au professeur</div>
-          <p style="font-size:12px;color:#64748b;margin:0 0 8px;">Seul le professeur verra ta question (horodatée, max. 1000 caractères).</p>
-          <input type="text" id="studentName" maxlength="80" placeholder="Ton nom ou prénom (facultatif)">
-          <textarea id="studentQuestion" rows="3" maxlength="1000" placeholder="Écris ta question ici..."></textarea>
-          <button class="btn btn-success" id="btnSendQ" onclick="sendQuestion()">Envoyer en privé au prof</button>
-          <div id="studentStatus" style="font-size:13px;color:#15803d;margin-top:10px;"></div>
+        <div class="net-bar" id="netBar">
+          <span class="net-dot"></span>
+          <span id="netStatusText">Connexion active</span>
+          <span id="questionCounter" class="hidden">• 0 question</span>
         </div>
       </div>
-    </div>
 
-    <!-- ==================== ESPACE PROFESSEUR ==================== -->
-    <div id="viewProf" class="hidden">
-      <div id="profAuthBox">
-        <p style="font-size:14px;color:#475569;margin-top:0;text-align:center;">Connecte-toi ou crée ton compte professeur :</p>
-        <input type="email" id="profEmail" autocomplete="email" placeholder="Adresse e-mail">
-        <input type="password" id="profPassword" autocomplete="current-password" placeholder="Mot de passe (6 caractères min.)">
-        <button class="btn btn-primary" id="btnLogin" onclick="profLogin()">Se connecter</button>
-        <button class="btn btn-outline" id="btnSignup" onclick="profSignup()">Créer un compte professeur</button>
-      </div>
-
-      <div id="profDashBox" class="hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <span style="font-size:13px;color:#475569;" id="profEmailLabel"></span>
-          <button onclick="profLogout()" style="border:none;background:#fee2e2;color:#b91c1c;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold;">Déconnexion</button>
-        </div>
-
-        <div class="section-title">Créer une nouvelle salle de cours</div>
-        <div class="grid-2">
-          <div>
-            <label class="filter-label" for="newRoomTrack">Filière</label>
-            <select id="newRoomTrack" onchange="toggleNewRoomCohort()">
-              <option value="Sciences Juridiques">Sciences Juridiques</option>
-              <option value="Sciences Politiques">Sciences Politiques</option>
-            </select>
-          </div>
-          <div>
-            <label class="filter-label" for="newRoomLevel">Niveau</label>
-            <select id="newRoomLevel" onchange="toggleNewRoomCohort()">
-              <option value="L1">Licence 1 (L1)</option>
-              <option value="L2">Licence 2 (L2)</option>
-              <option value="L3">Licence 3 (L3)</option>
-            </select>
-          </div>
-        </div>
-        <div id="newRoomCohortWrap">
-          <label class="filter-label" for="newRoomCohort">Cohorte (Sciences Juridiques L1)</label>
-          <select id="newRoomCohort">
-            <option value="Cohorte A">Cohorte A</option>
-            <option value="Cohorte B">Cohorte B</option>
-          </select>
-        </div>
-        <input type="text" id="newRoomName" maxlength="120" placeholder="Nom du cours (ex: Droit constitutionnel)">
-        <button class="btn btn-success" id="btnCreateRoom" onclick="createRoom()">Créer la salle &amp; générer un code</button>
-
-        <div class="section-title">Mes salles (filtrer par filière / niveau / cohorte)</div>
-        <div class="grid-3">
-          <select id="profFilterTrack" onchange="renderProfRoomsList()">
-            <option value="ALL">Toutes filières</option>
-            <option value="Sciences Juridiques">Sciences Juridiques</option>
-            <option value="Sciences Politiques">Sciences Politiques</option>
-          </select>
-          <select id="profFilterLevel" onchange="renderProfRoomsList()">
-            <option value="ALL">Tous niveaux</option>
-            <option value="L1">L1</option>
-            <option value="L2">L2</option>
-            <option value="L3">L3</option>
-          </select>
-          <select id="profFilterCohort" onchange="renderProfRoomsList()">
-            <option value="ALL">Toutes cohortes</option>
-            <option value="Cohorte A">Cohorte A</option>
-            <option value="Cohorte B">Cohorte B</option>
-          </select>
-        </div>
-        <div id="profRoomsList"></div>
-
-        <div id="profActiveRoom" class="hidden" style="margin-top:18px;padding-top:12px;border-top:2px dashed #cbd5e1;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <!-- ==================== ESPACE ÉTUDIANT ==================== -->
+      <div id="viewEtudiant" class="student-card">
+        <div id="joinRoomBox" class="panel">
+          <div class="section-title">Rejoindre une séance en amphithéâtre</div>
+          <p style="font-size:15px;color:#475569;margin-top:0;">Sélectionne ta <b>filière</b>, ton <b>niveau</b> (et ta cohorte en L1 SJ), puis saisis le <b>code affiché au tableau</b> :</p>
+          <div class="grid-2">
             <div>
-              <strong id="activeRoomName" style="font-size:17px;"></strong>
-              <span class="level-badge" id="activeRoomTrackLevel"></span>
-              <span class="cohort-badge hidden" id="activeRoomCohortBadge"></span>
-              <div class="meta" id="activeCourseDate"></div>
+              <label class="filter-label" for="studentTrack">Filière</label>
+              <select id="studentTrack" onchange="toggleStudentCohort()">
+                <option value="Sciences Juridiques">Sciences Juridiques</option>
+                <option value="Sciences Politiques">Sciences Politiques</option>
+              </select>
             </div>
             <div>
-              <span class="room-badge" id="activeRoomCode"></span>
-              <span class="status-open" id="activeRoomStatus">Ouverte</span>
+              <label class="filter-label" for="studentLevel">Niveau</label>
+              <select id="studentLevel" onchange="toggleStudentCohort()">
+                <option value="L1">Licence 1 (L1)</option>
+                <option value="L2">Licence 2 (L2)</option>
+                <option value="L3">Licence 3 (L3)</option>
+              </select>
             </div>
           </div>
+          <div id="studentCohortWrap">
+            <label class="filter-label" for="studentCohort">Cohorte (Sciences Juridiques L1)</label>
+            <select id="studentCohort">
+              <option value="Cohorte A">Cohorte A</option>
+              <option value="Cohorte B">Cohorte B</option>
+            </select>
+          </div>
+          <label class="filter-label" for="studentRoomCode">Code du cours</label>
+          <input type="text" id="studentRoomCode" placeholder="Ex: SJ-L1-A-4821" maxlength="20" style="text-transform:uppercase;font-size:17px;font-weight:700;letter-spacing:0.8px;">
+          <button class="btn btn-primary" id="btnJoinRoom" onclick="joinRoom()">Rejoindre la salle</button>
+        </div>
 
-          <div class="row-actions">
-            <button class="btn btn-warn" onclick="rotateRoomCode()">Nouveau code</button>
-            <button class="btn btn-danger" id="btnToggleRoom" onclick="toggleRoomState()">Fermer la salle</button>
-            <button class="btn btn-outline" style="margin-top:0;" onclick="exportQuestionsCsv()">Exporter CSV</button>
+        <div id="studentRoomArea" class="panel hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <span class="room-badge" id="studentRoomTitle"></span>
+              <span class="level-badge" id="studentRoomBadge"></span>
+              <span class="cohort-badge hidden" id="studentCohortBadge"></span>
+              <span class="status-open" id="studentRoomStatus">Ouverte</span>
+            </div>
+            <button onclick="leaveRoom()" style="border:none;background:#e2e8f0;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:700;">Changer de salle</button>
+          </div>
+          <div class="meta" id="studentCourseDate"></div>
+
+          <div id="studentClosedBanner" class="card closed hidden">
+            <strong>Salle fermée par le professeur.</strong>
+            <div class="meta">Le cours est terminé ou le code a expiré. Demande le nouveau code au tableau.</div>
           </div>
 
-          <div class="section-title">Historique des codes de cette salle</div>
-          <div id="profCodeHistory" class="meta"></div>
-
-          <div class="section-title">Questions des étudiants (traçabilité date &amp; heure)</div>
-          <div id="profQuestionsList"></div>
+          <div id="studentQuestionForm">
+            <div class="section-title">Poser une question au professeur</div>
+            <p style="font-size:13px;color:#64748b;margin:0 0 10px;">Seul le professeur verra ta question (horodatée, max. 1000 caractères).</p>
+            <input type="text" id="studentName" maxlength="80" placeholder="Ton nom ou prénom (facultatif)">
+            <textarea id="studentQuestion" rows="4" maxlength="1000" placeholder="Écris ta question ici sans quitter l'amphithéâtre..."></textarea>
+            <button class="btn btn-success" id="btnSendQ" onclick="sendQuestion()">Envoyer en privé au prof</button>
+            <div id="studentStatus" style="font-size:14px;color:#15803d;margin-top:12px;font-weight:600;"></div>
+          </div>
         </div>
       </div>
+
+      <!-- ==================== ESPACE PROFESSEUR ==================== -->
+      <div id="viewProf" class="hidden">
+        <div id="profAuthBox" class="auth-card">
+          <div class="section-title">Espace Professeur</div>
+          <p style="font-size:14px;color:#475569;margin-top:0;">Connecte-toi ou crée ton compte enseignant pour gérer tes salles :</p>
+          <input type="email" id="profEmail" autocomplete="email" placeholder="Adresse e-mail">
+          <input type="password" id="profPassword" autocomplete="current-password" placeholder="Mot de passe (6 caractères min.)">
+          <button class="btn btn-primary" id="btnLogin" onclick="profLogin()">Se connecter</button>
+          <button class="btn btn-outline" id="btnSignup" onclick="profSignup()">Créer un compte professeur</button>
+        </div>
+
+        <div id="profDashBox" class="hidden">
+          <div class="panel" style="margin-bottom:18px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span style="font-size:14px;font-weight:600;color:#0f172a;" id="profEmailLabel"></span>
+            <button onclick="profLogout()" style="border:none;background:#fee2e2;color:#b91c1c;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:700;">Déconnexion</button>
+          </div>
+
+          <div class="prof-grid">
+            <!-- Colonne gauche : Création & Filtres -->
+            <div class="panel">
+              <div class="section-title">Créer une salle de cours</div>
+              <div class="grid-2">
+                <div>
+                  <label class="filter-label" for="newRoomTrack">Filière</label>
+                  <select id="newRoomTrack" onchange="toggleNewRoomCohort()">
+                    <option value="Sciences Juridiques">Sciences Juridiques</option>
+                    <option value="Sciences Politiques">Sciences Politiques</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="filter-label" for="newRoomLevel">Niveau</label>
+                  <select id="newRoomLevel" onchange="toggleNewRoomCohort()">
+                    <option value="L1">Licence 1 (L1)</option>
+                    <option value="L2">Licence 2 (L2)</option>
+                    <option value="L3">Licence 3 (L3)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="newRoomCohortWrap">
+                <label class="filter-label" for="newRoomCohort">Cohorte (Sciences Juridiques L1)</label>
+                <select id="newRoomCohort">
+                  <option value="Cohorte A">Cohorte A</option>
+                  <option value="Cohorte B">Cohorte B</option>
+                </select>
+              </div>
+              <input type="text" id="newRoomName" maxlength="120" placeholder="Nom du cours (ex: Droit constitutionnel)">
+              <button class="btn btn-success" id="btnCreateRoom" onclick="createRoom()">Créer la salle &amp; générer un code</button>
+
+              <div class="section-title">Mes salles</div>
+              <div class="grid-3">
+                <select id="profFilterTrack" onchange="renderProfRoomsList()">
+                  <option value="ALL">Toutes filières</option>
+                  <option value="Sciences Juridiques">Sciences Juridiques</option>
+                  <option value="Sciences Politiques">Sciences Politiques</option>
+                </select>
+                <select id="profFilterLevel" onchange="renderProfRoomsList()">
+                  <option value="ALL">Tous niveaux</option>
+                  <option value="L1">L1</option>
+                  <option value="L2">L2</option>
+                  <option value="L3">L3</option>
+                </select>
+                <select id="profFilterCohort" onchange="renderProfRoomsList()">
+                  <option value="ALL">Toutes cohortes</option>
+                  <option value="Cohorte A">Cohorte A</option>
+                  <option value="Cohorte B">Cohorte B</option>
+                </select>
+              </div>
+              <div id="profRoomsList"></div>
+            </div>
+
+            <!-- Colonne droite : Salle active & Questions -->
+            <div class="panel">
+              <div id="profEmptyState" style="padding:36px 14px;text-align:center;color:var(--muted);">
+                <div style="font-size:17px;font-weight:700;color:var(--ucad-deep);margin-bottom:6px;">Aucune salle ouverte</div>
+                <div style="font-size:14px;">Crée une salle ou sélectionne-en une dans la liste pour afficher le code au tableau et lire les questions.</div>
+              </div>
+
+              <div id="profActiveRoom" class="hidden">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+                  <div>
+                    <strong id="activeRoomName" style="font-size:21px;color:var(--ucad-ink);"></strong>
+                    <div style="margin-top:6px;">
+                      <span class="level-badge" id="activeRoomTrackLevel"></span>
+                      <span class="cohort-badge hidden" id="activeRoomCohortBadge"></span>
+                      <span class="status-open" id="activeRoomStatus">Ouverte</span>
+                    </div>
+                    <div class="meta" id="activeCourseDate"></div>
+                  </div>
+                  <div class="code-hero">
+                    <span id="activeRoomCode"></span>
+                    <button class="copy-btn" onclick="copyActiveCode()">Copier</button>
+                  </div>
+                </div>
+
+                <div class="row-actions">
+                  <button class="btn btn-warn" onclick="rotateRoomCode()">Nouveau code</button>
+                  <button class="btn btn-danger" id="btnToggleRoom" onclick="toggleRoomState()">Fermer la salle</button>
+                  <button class="btn btn-outline" style="margin-top:0;" onclick="exportQuestionsCsv()">Exporter CSV</button>
+                </div>
+
+                <div class="section-title">Historique des codes</div>
+                <div id="profCodeHistory" class="meta"></div>
+
+                <div class="section-title">Questions des étudiants (traçabilité date &amp; heure)</div>
+                <div id="profQuestionsList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">Voix d'Amphi • Faculté des Sciences Juridiques et Politiques (FSJP) — UCAD</div>
     </div>
   </div>
 
@@ -370,8 +589,7 @@
     window.toggleStudentCohort = function() {
       const trk = document.getElementById('studentTrack').value;
       const lvl = document.getElementById('studentLevel').value;
-      const wrap = document.getElementById('studentCohortWrap');
-      wrap.classList.toggle('hidden', !requiresCohort(trk, lvl));
+      document.getElementById('studentCohortWrap').classList.toggle('hidden', !requiresCohort(trk, lvl));
       document.getElementById('studentRoomCode').placeholder = requiresCohort(trk, lvl)
         ? "Ex: SJ-L1-A-4821"
         : `Ex: ${trackShort(trk)}-${lvl}-4821`;
@@ -461,6 +679,17 @@
       return err?.message || "Erreur d'authentification.";
     }
 
+    window.copyActiveCode = async function() {
+      const code = activeRoomData?.activeCode;
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast("Code copié : " + code);
+      } catch {
+        showToast("Code : " + code);
+      }
+    };
+
     window.switchMode = function(mode) {
       document.getElementById('viewEtudiant').classList.toggle('hidden', mode !== 'etudiant');
       document.getElementById('viewProf').classList.toggle('hidden', mode !== 'prof');
@@ -481,6 +710,7 @@
         activeQuestionsCache = [];
         document.getElementById('questionCounter').classList.add('hidden');
         document.getElementById('profActiveRoom').classList.add('hidden');
+        document.getElementById('profEmptyState').classList.remove('hidden');
         document.getElementById('profAuthBox').classList.remove('hidden');
         document.getElementById('profDashBox').classList.add('hidden');
       }
@@ -577,10 +807,9 @@
         const trk = r.track || "Sciences Juridiques";
         const lvl = r.level || "L1";
         const coh = r.cohort || "";
-        const okTrack = fTrack === "ALL" || trk === fTrack;
-        const okLevel = fLevel === "ALL" || lvl === fLevel;
-        const okCohort = fCohort === "ALL" || coh === fCohort;
-        return okTrack && okLevel && okCohort;
+        return (fTrack === "ALL" || trk === fTrack)
+          && (fLevel === "ALL" || lvl === fLevel)
+          && (fCohort === "ALL" || coh === fCohort);
       });
 
       if (filtered.length === 0) {
@@ -601,16 +830,17 @@
             <span class="level-badge">${escapeHtml(trackShort(trk))} • ${escapeHtml(lvl)}</span>
             ${cohHtml}
             ${statusHtml}<br>
-            <span class="room-badge" style="margin-top:5px;">${escapeHtml(r.activeCode)}</span>
-            <div class="meta">${escapeHtml(trk)}${r.cohort ? ' • ' + escapeHtml(r.cohort) : ''} — Séance du ${escapeHtml(formatDateOnly(r.courseDate))}</div>
+            <span class="room-badge" style="margin-top:6px;">${escapeHtml(r.activeCode)}</span>
+            <div class="meta">${escapeHtml(trk)}${r.cohort ? ' • ' + escapeHtml(r.cohort) : ''} — ${escapeHtml(formatDateOnly(r.courseDate))}</div>
           </div>
-          <span style="color:var(--ucad-deep);font-weight:bold;">Ouvrir</span>
+          <span style="color:var(--ucad-deep);font-weight:800;">Ouvrir</span>
         </div>`;
       }).join('');
     };
 
     window.openProfRoom = function(roomId) {
       activeRoomId = roomId;
+      document.getElementById('profEmptyState').classList.add('hidden');
       document.getElementById('profActiveRoom').classList.remove('hidden');
 
       if (unsubRoomDoc) unsubRoomDoc();
@@ -627,22 +857,22 @@
         activeQuestionsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         const counter = document.getElementById('questionCounter');
         counter.classList.remove('hidden');
-        counter.textContent = `${activeQuestionsCache.length} question(s)`;
+        counter.textContent = `• ${activeQuestionsCache.length} question(s)`;
 
         const list = document.getElementById('profQuestionsList');
         if (activeQuestionsCache.length === 0) {
-          list.innerHTML = '<p style="font-size:13px;color:#64748b;">Aucune question reçue pour cette salle.</p>';
+          list.innerHTML = '<p style="font-size:14px;color:#64748b;">Aucune question reçue pour cette salle.</p>';
           return;
         }
         list.innerHTML = activeQuestionsCache.map(item => {
           const qDate = formatDateTime(item.createdAt);
           const rDate = item.repliedAt ? formatDateTime(item.repliedAt) : '';
           return `<div class="card">
-            <strong>${escapeHtml(item.nom)} :</strong> ${escapeHtml(item.texte)}
+            <strong style="font-size:15px;">${escapeHtml(item.nom)} :</strong> <span style="font-size:15px;">${escapeHtml(item.texte)}</span>
             <div class="meta">Envoyée le ${escapeHtml(qDate)} • Code : ${escapeHtml(item.codeUsed || '')}</div>
             ${item.reponse
               ? `<div class="reply"><strong>Ta réponse :</strong> ${escapeHtml(item.reponse)}<div class="meta">Répondu le ${escapeHtml(rDate)}</div></div>`
-              : `<input type="text" id="rep-${item.id}" maxlength="1000" placeholder="Ta réponse..." style="margin-top:8px;">
+              : `<input type="text" id="rep-${item.id}" maxlength="1000" placeholder="Ta réponse..." style="margin-top:10px;">
                  <button class="btn btn-success" onclick="replyQuestion('${item.id}')">Envoyer la réponse</button>`}
           </div>`;
         }).join('');
