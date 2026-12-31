@@ -79,6 +79,23 @@
     button.btn-outline { background: var(--ucad-ice); color: var(--ucad-ink); }
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .row-actions .btn { flex: 1; min-width: 130px; }
+    .qr-box {
+      margin-top: 16px;
+      padding: 14px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      text-align: center;
+    }
+    .qr-img {
+      width: 190px;
+      height: 190px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      padding: 6px;
+      margin-top: 6px;
+    }
     .card {
       background: #fff; border-left: 4px solid var(--ucad-blue); padding: 14px;
       border-radius: 12px; margin-top: 10px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
@@ -132,6 +149,7 @@
           </div>
           <input type="text" id="studentRoomCode" placeholder="Code du cours (ex: SJ-L1-A-4821)" style="text-transform:uppercase;font-weight:700;">
           <button class="btn btn-primary" onclick="joinRoom()">Rejoindre la salle</button>
+          <div id="scanNotice" class="meta hidden" style="color:#15803d;font-weight:600;"></div>
         </div>
 
         <div id="studentRoomArea" class="panel hidden">
@@ -198,6 +216,13 @@
                   <button class="btn btn-warn" onclick="rotateRoomCode()">Nouveau code</button>
                   <button class="btn btn-danger" id="btnToggleRoom" onclick="toggleRoomState()">Fermer</button>
                 </div>
+
+                <div class="qr-box">
+                  <div style="font-size:13px;font-weight:700;color:var(--ucad-deep);">QR Code de la séance (à projeter au tableau)</div>
+                  <img id="roomQrImg" class="qr-img" alt="QR Code Voix d'Amphi">
+                  <div class="meta" id="roomQrUrl"></div>
+                </div>
+
                 <div id="profQuestionsList" style="margin-top:14px;"></div>
               </div>
             </div>
@@ -256,6 +281,19 @@
     };
     const esc = (s) => { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; };
 
+    function updateSiteQr(roomCode = "") {
+      const baseUrl = window.location.origin || "https://amphi-fsjp.vercel.app";
+      const targetUrl = roomCode ? `${baseUrl}/?code=${encodeURIComponent(roomCode)}` : baseUrl;
+      const img = document.getElementById("roomQrImg");
+      const urlEl = document.getElementById("roomQrUrl");
+      if (img) {
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(targetUrl)}`;
+      }
+      if (urlEl) {
+        urlEl.textContent = targetUrl;
+      }
+    }
+
     window.toggleStudentCohort = () => document.getElementById("studentCohortWrap").classList.toggle("hidden", !reqCohort(studentTrack.value, studentLevel.value));
     window.toggleNewRoomCohort = () => document.getElementById("newRoomCohortWrap").classList.toggle("hidden", !reqCohort(newRoomTrack.value, newRoomLevel.value));
     window.switchMode = (m) => {
@@ -267,6 +305,15 @@
 
     toggleStudentCohort();
     toggleNewRoomCohort();
+
+    // Pré-remplissage automatique si l'étudiant arrive en scannant le QR code
+    const scannedCode = new URLSearchParams(window.location.search).get("code");
+    if (scannedCode) {
+      const cleanCode = scannedCode.trim().toUpperCase();
+      studentRoomCode.value = cleanCode;
+      scanNotice.textContent = `Code détecté depuis le QR : ${cleanCode} — clique sur « Rejoindre la salle ».`;
+      scanNotice.classList.remove("hidden");
+    }
 
     onAuthStateChanged(auth, (user) => {
       if (unsubProfRooms) { unsubProfRooms(); unsubProfRooms = null; }
@@ -312,6 +359,7 @@
         activeRoomName.textContent = activeRoomData.name;
         activeRoomCode.textContent = activeRoomData.activeCode;
         btnToggleRoom.textContent = activeRoomData.isOpen ? "Fermer" : "Rouvrir";
+        updateSiteQr(activeRoomData.activeCode);
       });
       unsubQuestions = onSnapshot(query(collection(db, "rooms", roomId, "questions"), orderBy("createdAt", "desc")), (snap) => {
         profQuestionsList.innerHTML = snap.docs.map(d => {
