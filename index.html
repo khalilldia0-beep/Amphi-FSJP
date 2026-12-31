@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Voix d'Amphi - UCAD / FSJP</title>
+  <meta name="description" content="Voix d'Amphi : envoyez vos questions au professeur en direct dans l'amphithéâtre (UCAD / FSJP).">
   <style>
     :root {
       --ucad-blue: #1d8fe1;
@@ -30,10 +31,22 @@
     }
     .brand-header {
       background: linear-gradient(135deg, #071b2e 0%, var(--ucad-deep) 52%, var(--ucad-blue) 100%);
-      color: #fff; padding: 28px 32px;
+      color: #fff; padding: 32px 28px; text-align: center;
+      border-bottom: 4px solid rgba(255, 255, 255, 0.85);
     }
-    .brand-header h1 { margin: 0; font-size: 32px; font-weight: 800; }
-    .subtitle { font-size: 14px; opacity: 0.92; margin-top: 6px; }
+    .logo-container {
+      width: 96px; height: 96px; margin: 0 auto 14px;
+      background: #ffffff; border-radius: 50%; padding: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .logo-img {
+      width: 100%; height: 100%; object-fit: contain; border-radius: 50%;
+    }
+    .brand-header h1 { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: 0.4px; }
+    .motto { font-size: 11px; text-transform: uppercase; letter-spacing: 3px; opacity: 0.92; margin-top: 6px; font-weight: 700; }
+    .subtitle { font-size: 14px; opacity: 0.92; margin-top: 8px; font-weight: 500; }
     .content { padding: 24px 28px 30px; }
     .tabs {
       display: flex; gap: 8px; background: var(--ucad-ice); padding: 6px;
@@ -42,8 +55,9 @@
     .tab {
       flex: 1; padding: 11px 14px; border: none; border-radius: 10px;
       background: transparent; font-weight: 700; cursor: pointer; color: var(--ucad-deep);
+      transition: all 0.2s;
     }
-    .tab.active { background: var(--ucad-deep); color: #fff; }
+    .tab.active { background: var(--ucad-deep); color: #fff; box-shadow: 0 4px 12px rgba(11, 79, 138, 0.22); }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
     .prof-grid { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 20px; }
     @media (max-width: 840px) { .prof-grid { grid-template-columns: 1fr; } }
@@ -52,9 +66,12 @@
     input, textarea, select {
       width: 100%; padding: 12px 14px; margin-bottom: 10px; border: 1.5px solid #cbd5e1;
       border-radius: 10px; font-size: 15px; background: #fff; color: var(--ucad-ink);
+      transition: border 0.2s, box-shadow 0.2s;
     }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--ucad-blue); box-shadow: 0 0 0 3px rgba(29, 143, 225, 0.16); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     button.btn { width: 100%; padding: 12px 14px; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    button.btn:active { transform: scale(0.98); }
     button.btn-primary { background: var(--ucad-deep); color: #fff; }
     button.btn-success { background: var(--success); color: #fff; }
     button.btn-warn { background: var(--warn); color: #fff; }
@@ -74,8 +91,17 @@
 <body>
   <div class="shell">
     <header class="brand-header">
+      <div class="logo-container" id="logoBox">
+        <img
+          class="logo-img"
+          src="download.webp"
+          alt="Logo Université Cheikh Anta Diop de Dakar - FSJP"
+          onerror="handleLogoFallback(this)"
+        >
+      </div>
       <h1>Voix d'Amphi</h1>
-      <div class="subtitle">FSJP / UCAD — Questions en direct dans l'amphithéâtre</div>
+      <div class="motto">Lux Mea Lex</div>
+      <div class="subtitle">Sciences Juridiques &amp; Sciences Politiques — FSJP / UCAD</div>
     </header>
 
     <div class="content">
@@ -86,7 +112,7 @@
 
       <div id="viewEtudiant" class="student-card">
         <div id="joinRoomBox" class="panel">
-          <h3>Rejoindre un cours</h3>
+          <h3 style="margin-top:0;color:var(--ucad-deep);">Rejoindre un cours</h3>
           <div class="grid-2">
             <select id="studentTrack" onchange="toggleStudentCohort()">
               <option value="Sciences Juridiques">Sciences Juridiques</option>
@@ -110,8 +136,8 @@
 
         <div id="studentRoomArea" class="panel hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-            <strong id="studentRoomTitle"></strong>
-            <button onclick="leaveRoom()" style="border:none;background:#e2e8f0;padding:7px 12px;border-radius:8px;cursor:pointer;">Changer</button>
+            <strong id="studentRoomTitle" style="font-size:17px;color:var(--ucad-deep);"></strong>
+            <button onclick="leaveRoom()" style="border:none;background:#e2e8f0;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:bold;">Changer</button>
           </div>
           <div id="studentClosedBanner" class="card hidden">Salle fermée ou code expiré.</div>
           <div id="studentQuestionForm" style="margin-top:12px;">
@@ -125,7 +151,7 @@
 
       <div id="viewProf" class="hidden">
         <div id="profAuthBox" class="panel auth-card">
-          <h3>Espace Professeur</h3>
+          <h3 style="margin-top:0;color:var(--ucad-deep);">Espace Professeur</h3>
           <input type="email" id="profEmail" placeholder="Adresse e-mail">
           <input type="password" id="profPassword" placeholder="Mot de passe (6+ car.)">
           <button class="btn btn-primary" onclick="profLogin()">Se connecter</button>
@@ -135,12 +161,12 @@
         <div id="profDashBox" class="hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
             <span id="profEmailLabel" style="font-weight:700;"></span>
-            <button onclick="profLogout()" style="border:none;background:#fee2e2;color:#b91c1c;padding:7px 12px;border-radius:8px;cursor:pointer;">Déconnexion</button>
+            <button onclick="profLogout()" style="border:none;background:#fee2e2;color:#b91c1c;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:bold;">Déconnexion</button>
           </div>
 
           <div class="prof-grid">
             <div class="panel">
-              <h3>Nouvelle salle</h3>
+              <h3 style="margin-top:0;color:var(--ucad-deep);">Nouvelle salle</h3>
               <div class="grid-2">
                 <select id="newRoomTrack" onchange="toggleNewRoomCohort()">
                   <option value="Sciences Juridiques">Sciences Juridiques</option>
@@ -166,8 +192,8 @@
             <div class="panel">
               <div id="profEmptyState" class="meta">Sélectionne ou crée une salle.</div>
               <div id="profActiveRoom" class="hidden">
-                <strong id="activeRoomName" style="font-size:20px;"></strong>
-                <div class="meta">Code : <b id="activeRoomCode"></b></div>
+                <strong id="activeRoomName" style="font-size:20px;color:var(--ucad-deep);"></strong>
+                <div class="meta" style="font-size:15px;margin-top:4px;">Code séance : <b id="activeRoomCode" style="font-size:18px;color:var(--ucad-deep);"></b></div>
                 <div class="row-actions">
                   <button class="btn btn-warn" onclick="rotateRoomCode()">Nouveau code</button>
                   <button class="btn btn-danger" id="btnToggleRoom" onclick="toggleRoomState()">Fermer</button>
@@ -181,10 +207,28 @@
     </div>
   </div>
 
+  <script>
+    window.handleLogoFallback = function(img) {
+      if (!img.dataset.triedPng) {
+        img.dataset.triedPng = "1";
+        img.src = "download.png";
+        return;
+      }
+      document.getElementById("logoBox").innerHTML = `
+        <svg viewBox="0 0 100 100" width="84" height="84" aria-label="Sceau UCAD">
+          <circle cx="50" cy="50" r="46" fill="#1d8fe1" stroke="#0f172a" stroke-width="4"/>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="50" y="44" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="900">UCAD</text>
+          <text x="50" y="62" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">LUX MEA LEX</text>
+        </svg>
+      `;
+    };
+  </script>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc, collection, addDoc, onSnapshot, updateDoc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, getDocs, collection, addDoc, onSnapshot, updateDoc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDITmvnYQ3lCWTH-rejb5DhLDkDX_COrYk",
@@ -220,6 +264,9 @@
       tabEtudiant.classList.toggle("active", m === "etudiant");
       tabProf.classList.toggle("active", m === "prof");
     };
+
+    toggleStudentCohort();
+    toggleNewRoomCohort();
 
     onAuthStateChanged(auth, (user) => {
       if (unsubProfRooms) { unsubProfRooms(); unsubProfRooms = null; }
