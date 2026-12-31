@@ -44,23 +44,12 @@
       background: linear-gradient(135deg, var(--ucad-ink) 0%, var(--ucad-deep) 55%, var(--ucad-blue) 100%);
       color: #ffffff;
       margin: -24px -24px 20px;
-      padding: 22px 20px;
+      padding: 24px 20px;
       text-align: center;
       border-bottom: 4px solid #ffffff;
     }
-    .logo-ring {
-      width: 88px; height: 88px; margin: 0 auto 10px;
-      border-radius: 50%; padding: 4px;
-      background: #ffffff;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden;
-    }
-    .logo-img {
-      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
-    }
-    h1 { margin: 0; font-size: 24px; letter-spacing: 0.4px; }
-    .motto { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.92; margin-top: 4px; }
+    h1 { margin: 0; font-size: 26px; letter-spacing: 0.4px; }
+    .motto { font-size: 11px; text-transform: uppercase; letter-spacing: 2.2px; opacity: 0.92; margin-top: 6px; }
     .subtitle { font-size: 13px; opacity: 0.95; margin-top: 6px; }
     .tabs {
       display: flex; gap: 8px; margin-bottom: 18px;
@@ -142,14 +131,6 @@
 <body>
   <div class="box">
     <header class="brand-header">
-      <div class="logo-ring" id="logoRing">
-        <img
-          class="logo-img"
-          src="download.webp"
-          alt="Sceau de l'Université Cheikh Anta Diop de Dakar"
-          onerror="handleLogoError(this)"
-        >
-      </div>
       <h1>AmphiLive</h1>
       <div class="motto">Lux Mea Lex</div>
       <div class="subtitle">Questions en direct, codes par séance &amp; traçabilité</div>
@@ -245,24 +226,6 @@
   </div>
 
   <div id="toast" class="toast hidden"></div>
-
-  <script>
-    window.handleLogoError = function(img) {
-      if (!img.dataset.triedPng) {
-        img.dataset.triedPng = "1";
-        img.src = "download.png";
-        return;
-      }
-      document.getElementById("logoRing").innerHTML = `
-        <svg viewBox="0 0 100 100" width="80" height="80" aria-label="Sceau UCAD">
-          <circle cx="50" cy="50" r="46" fill="#1d8fe1" stroke="#0f172a" stroke-width="4"/>
-          <circle cx="50" cy="50" r="34" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 3"/>
-          <text x="50" y="45" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="900">UCAD</text>
-          <text x="50" y="64" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">LUX MEA LEX</text>
-        </svg>
-      `;
-    };
-  </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
