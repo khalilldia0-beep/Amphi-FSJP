@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Voix d'Amphi - UCAD / FSJP</title>
-  <meta name="description" content="Voix d'Amphi : envoyez vos questions au professeur en direct dans l'amphithéâtre (UCAD / FSJP).">
   <style>
     :root {
       --ucad-blue: #1d8fe1;
@@ -21,540 +20,171 @@
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; }
     body {
-      background:
-        radial-gradient(circle at 15% 0%, rgba(29, 143, 225, 0.35), transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(11, 79, 138, 0.35), transparent 50%),
-        linear-gradient(160deg, #07335a 0%, #0b4f8a 45%, #e6f2fc 100%);
-      margin: 0;
-      padding: 24px 16px 40px;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      color: var(--ucad-ink);
+      background: linear-gradient(160deg, #07335a 0%, #0b4f8a 45%, #e6f2fc 100%);
+      margin: 0; padding: 24px 16px 40px; min-height: 100vh;
+      display: flex; justify-content: center; align-items: flex-start; color: var(--ucad-ink);
     }
     .shell {
-      width: 100%;
-      max-width: 980px;
-      background: var(--card);
-      border-radius: 26px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      box-shadow: 0 28px 70px rgba(7, 30, 56, 0.38);
-      overflow: hidden;
-      animation: fadeIn 0.45s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      width: 100%; max-width: 980px; background: var(--card); border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(7, 30, 56, 0.35); overflow: hidden;
     }
     .brand-header {
       background: linear-gradient(135deg, #071b2e 0%, var(--ucad-deep) 52%, var(--ucad-blue) 100%);
-      color: #ffffff;
-      padding: 36px 32px 30px;
-      border-bottom: 4px solid rgba(255, 255, 255, 0.85);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
+      color: #fff; padding: 28px 32px;
     }
-    .brand-copy h1 {
-      margin: 0;
-      font-size: clamp(28px, 4vw, 38px);
-      letter-spacing: 0.4px;
-      font-weight: 800;
-    }
-    .motto {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      opacity: 0.9;
-      margin-top: 6px;
-      font-weight: 700;
-    }
-    .subtitle {
-      font-size: 15px;
-      opacity: 0.95;
-      margin-top: 8px;
-      max-width: 620px;
-    }
-    .header-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      backdrop-filter: blur(8px);
-      padding: 10px 16px;
-      border-radius: 14px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .content {
-      padding: 26px 30px 32px;
-    }
-    @media (max-width: 640px) {
-      .content { padding: 18px 16px 24px; }
-      .brand-header { padding: 26px 20px 22px; }
-    }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .net-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      padding: 9px 15px;
-      border-radius: 999px;
-      background: #dcfce7;
-      color: #166534;
-      font-weight: 700;
-    }
-    .net-dot {
-      width: 9px; height: 9px; border-radius: 50%; background: #16a34a;
-      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22);
-    }
-    .net-bar.offline { background: #fee2e2; color: #991b1b; }
-    .net-bar.offline .net-dot { background: #dc2626; box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.2); }
+    .brand-header h1 { margin: 0; font-size: 32px; font-weight: 800; }
+    .subtitle { font-size: 14px; opacity: 0.92; margin-top: 6px; }
+    .content { padding: 24px 28px 30px; }
     .tabs {
-      display: flex;
-      gap: 8px;
-      background: var(--ucad-ice);
-      padding: 6px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      min-width: 280px;
-      flex: 1;
-      max-width: 440px;
+      display: flex; gap: 8px; background: var(--ucad-ice); padding: 6px;
+      border-radius: 14px; margin-bottom: 20px; max-width: 400px;
     }
     .tab {
-      flex: 1;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      color: var(--ucad-deep);
-      transition: all 0.22s ease;
+      flex: 1; padding: 11px 14px; border: none; border-radius: 10px;
+      background: transparent; font-weight: 700; cursor: pointer; color: var(--ucad-deep);
     }
-    .tab.active {
-      background: linear-gradient(135deg, var(--ucad-deep), var(--ucad-blue));
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(11, 79, 138, 0.28);
-    }
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-    }
-    .prof-grid {
-      display: grid;
-      grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
-      gap: 22px;
-      align-items: start;
-    }
-    @media (max-width: 860px) {
-      .prof-grid { grid-template-columns: 1fr; }
-    }
-    .auth-card {
-      max-width: 480px;
-      margin: 12px auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-    }
-    .student-card {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    label.filter-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--ucad-deep);
-      margin-bottom: 6px;
-      display: block;
-    }
+    .tab.active { background: var(--ucad-deep); color: #fff; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .prof-grid { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 20px; }
+    @media (max-width: 840px) { .prof-grid { grid-template-columns: 1fr; } }
+    .auth-card { max-width: 480px; margin: 12px auto; }
+    .student-card { max-width: 680px; margin: 0 auto; }
     input, textarea, select {
-      width: 100%;
-      padding: 13px 15px;
-      margin-bottom: 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 15px;
-      background: #ffffff;
-      color: var(--ucad-ink);
-      transition: border 0.2s, box-shadow 0.2s;
+      width: 100%; padding: 12px 14px; margin-bottom: 10px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 15px; background: #fff; color: var(--ucad-ink);
     }
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--ucad-blue);
-      box-shadow: 0 0 0 4px rgba(29, 143, 225, 0.16);
-    }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 560px) { .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 0; } }
-    button.btn {
-      width: 100%;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s, box-shadow 0.2s;
-    }
-    button.btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    button.btn:active:not(:disabled) { transform: scale(0.98); }
-    button.btn-primary { background: linear-gradient(135deg, var(--ucad-deep), var(--ucad-blue)); color: #fff; box-shadow: 0 6px 16px rgba(11, 79, 138, 0.22); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button.btn { width: 100%; padding: 12px 14px; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    button.btn-primary { background: var(--ucad-deep); color: #fff; }
     button.btn-success { background: var(--success); color: #fff; }
     button.btn-warn { background: var(--warn); color: #fff; }
     button.btn-danger { background: var(--danger); color: #fff; }
-    button.btn-outline { background: var(--ucad-ice); color: var(--ucad-ink); border: 1px solid var(--border); }
-    .row-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    .row-actions .btn { flex: 1; min-width: 150px; }
+    button.btn-outline { background: var(--ucad-ice); color: var(--ucad-ink); }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .row-actions .btn { flex: 1; min-width: 130px; }
     .card {
-      background: #ffffff;
-      border-left: 5px solid var(--ucad-blue);
-      padding: 15px 16px;
-      border-radius: 14px;
-      margin-top: 12px;
-      animation: popIn 0.28s ease;
-      word-wrap: break-word;
-      border-top: 1px solid #e2e8f0;
-      border-right: 1px solid #e2e8f0;
-      border-bottom: 1px solid #e2e8f0;
+      background: #fff; border-left: 4px solid var(--ucad-blue); padding: 14px;
+      border-radius: 12px; margin-top: 10px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
     }
-    .card.closed { border-left-color: var(--danger); opacity: 0.94; }
-    .code-hero {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--ucad-ice);
-      color: var(--ucad-deep);
-      border: 1.5px solid rgba(29, 143, 225, 0.4);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 1px;
-    }
-    .copy-btn {
-      border: none;
-      background: var(--ucad-deep);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .room-badge {
-      display: inline-block;
-      background: var(--ucad-ice);
-      color: var(--ucad-deep);
-      border: 1px solid rgba(29, 143, 225, 0.35);
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .level-badge {
-      display: inline-block;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 12px;
-      margin-left: 5px;
-    }
-    .cohort-badge {
-      display: inline-block;
-      background: var(--ucad-blue);
-      color: #ffffff;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 12px;
-      margin-left: 5px;
-    }
-    .status-open, .status-closed {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-left: 5px;
-    }
-    .status-open { background: #dcfce7; color: #166534; }
-    .status-closed { background: #fee2e2; color: #991b1b; }
-    .meta { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
-    .reply {
-      background: #dcfce7;
-      padding: 11px 13px;
-      border-radius: 10px;
-      margin-top: 10px;
-      color: #166534;
-      font-size: 14px;
-    }
-    .section-title {
-      font-size: 15px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--ucad-deep);
-      margin: 20px 0 10px;
-      padding-bottom: 7px;
-      border-bottom: 2px solid var(--ucad-ice);
-    }
-    .section-title:first-child { margin-top: 0; }
-    .footer-note {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .reply { background: #dcfce7; padding: 10px 12px; border-radius: 8px; margin-top: 8px; color: #166534; }
+    .meta { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
     .hidden { display: none; }
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ucad-ink);
-      color: #ffffff;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid var(--ucad-blue);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
-      z-index: 999;
-      animation: fadeIn 0.25s ease;
-    }
   </style>
 </head>
 <body>
   <div class="shell">
     <header class="brand-header">
-      <div class="brand-copy">
-        <h1>Voix d'Amphi</h1>
-        <div class="motto">Lux Mea Lex</div>
-        <div class="subtitle">Sciences Juridiques (L1 A/B à L3) &amp; Sciences Politiques (L1 à L3) — FSJP / UCAD</div>
-      </div>
-      <div class="header-pill">Questions privées • Codes par séance</div>
+      <h1>Voix d'Amphi</h1>
+      <div class="subtitle">FSJP / UCAD — Questions en direct dans l'amphithéâtre</div>
     </header>
 
     <div class="content">
-      <div class="top-bar">
-        <div class="tabs">
-          <button class="tab active" id="tabEtudiant" onclick="switchMode('etudiant')">Étudiant</button>
-          <button class="tab" id="tabProf" onclick="switchMode('prof')">Professeur</button>
-        </div>
-
-        <div class="net-bar" id="netBar">
-          <span class="net-dot"></span>
-          <span id="netStatusText">Connexion active</span>
-          <span id="questionCounter" class="hidden">• 0 question</span>
-        </div>
+      <div class="tabs">
+        <button class="tab active" id="tabEtudiant" onclick="switchMode('etudiant')">Étudiant</button>
+        <button class="tab" id="tabProf" onclick="switchMode('prof')">Professeur</button>
       </div>
 
-      <!-- ==================== ESPACE ÉTUDIANT ==================== -->
       <div id="viewEtudiant" class="student-card">
         <div id="joinRoomBox" class="panel">
-          <div class="section-title">Rejoindre une séance en amphithéâtre</div>
-          <p style="font-size:15px;color:#475569;margin-top:0;">Sélectionne ta <b>filière</b>, ton <b>niveau</b> (et ta cohorte en L1 SJ), puis saisis le <b>code affiché au tableau</b> :</p>
+          <h3>Rejoindre un cours</h3>
           <div class="grid-2">
-            <div>
-              <label class="filter-label" for="studentTrack">Filière</label>
-              <select id="studentTrack" onchange="toggleStudentCohort()">
-                <option value="Sciences Juridiques">Sciences Juridiques</option>
-                <option value="Sciences Politiques">Sciences Politiques</option>
-              </select>
-            </div>
-            <div>
-              <label class="filter-label" for="studentLevel">Niveau</label>
-              <select id="studentLevel" onchange="toggleStudentCohort()">
-                <option value="L1">Licence 1 (L1)</option>
-                <option value="L2">Licence 2 (L2)</option>
-                <option value="L3">Licence 3 (L3)</option>
-              </select>
-            </div>
+            <select id="studentTrack" onchange="toggleStudentCohort()">
+              <option value="Sciences Juridiques">Sciences Juridiques</option>
+              <option value="Sciences Politiques">Sciences Politiques</option>
+            </select>
+            <select id="studentLevel" onchange="toggleStudentCohort()">
+              <option value="L1">L1</option>
+              <option value="L2">L2</option>
+              <option value="L3">L3</option>
+            </select>
           </div>
           <div id="studentCohortWrap">
-            <label class="filter-label" for="studentCohort">Cohorte (Sciences Juridiques L1)</label>
             <select id="studentCohort">
               <option value="Cohorte A">Cohorte A</option>
               <option value="Cohorte B">Cohorte B</option>
             </select>
           </div>
-          <label class="filter-label" for="studentRoomCode">Code du cours</label>
-          <input type="text" id="studentRoomCode" placeholder="Ex: SJ-L1-A-4821" maxlength="20" style="text-transform:uppercase;font-size:17px;font-weight:700;letter-spacing:0.8px;">
-          <button class="btn btn-primary" id="btnJoinRoom" onclick="joinRoom()">Rejoindre la salle</button>
+          <input type="text" id="studentRoomCode" placeholder="Code du cours (ex: SJ-L1-A-4821)" style="text-transform:uppercase;font-weight:700;">
+          <button class="btn btn-primary" onclick="joinRoom()">Rejoindre la salle</button>
         </div>
 
         <div id="studentRoomArea" class="panel hidden">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <div>
-              <span class="room-badge" id="studentRoomTitle"></span>
-              <span class="level-badge" id="studentRoomBadge"></span>
-              <span class="cohort-badge hidden" id="studentCohortBadge"></span>
-              <span class="status-open" id="studentRoomStatus">Ouverte</span>
-            </div>
-            <button onclick="leaveRoom()" style="border:none;background:#e2e8f0;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:700;">Changer de salle</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <strong id="studentRoomTitle"></strong>
+            <button onclick="leaveRoom()" style="border:none;background:#e2e8f0;padding:7px 12px;border-radius:8px;cursor:pointer;">Changer</button>
           </div>
-          <div class="meta" id="studentCourseDate"></div>
-
-          <div id="studentClosedBanner" class="card closed hidden">
-            <strong>Salle fermée par le professeur.</strong>
-            <div class="meta">Le cours est terminé ou le code a expiré. Demande le nouveau code au tableau.</div>
-          </div>
-
-          <div id="studentQuestionForm">
-            <div class="section-title">Poser une question au professeur</div>
-            <p style="font-size:13px;color:#64748b;margin:0 0 10px;">Seul le professeur verra ta question (horodatée, max. 1000 caractères).</p>
-            <input type="text" id="studentName" maxlength="80" placeholder="Ton nom ou prénom (facultatif)">
-            <textarea id="studentQuestion" rows="4" maxlength="1000" placeholder="Écris ta question ici sans quitter l'amphithéâtre..."></textarea>
-            <button class="btn btn-success" id="btnSendQ" onclick="sendQuestion()">Envoyer en privé au prof</button>
-            <div id="studentStatus" style="font-size:14px;color:#15803d;margin-top:12px;font-weight:600;"></div>
+          <div id="studentClosedBanner" class="card hidden">Salle fermée ou code expiré.</div>
+          <div id="studentQuestionForm" style="margin-top:12px;">
+            <input type="text" id="studentName" maxlength="60" placeholder="Ton nom ou pseudo (optionnel)">
+            <textarea id="studentQuestion" rows="4" maxlength="1000" placeholder="Écris ta question..."></textarea>
+            <button class="btn btn-success" id="btnSendQ" onclick="sendQuestion()">Envoyer au professeur</button>
+            <div id="studentStatus" class="meta"></div>
           </div>
         </div>
       </div>
 
-      <!-- ==================== ESPACE PROFESSEUR ==================== -->
       <div id="viewProf" class="hidden">
-        <div id="profAuthBox" class="auth-card">
-          <div class="section-title">Espace Professeur</div>
-          <p style="font-size:14px;color:#475569;margin-top:0;">Connecte-toi ou crée ton compte enseignant pour gérer tes salles :</p>
-          <input type="email" id="profEmail" autocomplete="email" placeholder="Adresse e-mail">
-          <input type="password" id="profPassword" autocomplete="current-password" placeholder="Mot de passe (6 caractères min.)">
-          <button class="btn btn-primary" id="btnLogin" onclick="profLogin()">Se connecter</button>
-          <button class="btn btn-outline" id="btnSignup" onclick="profSignup()">Créer un compte professeur</button>
+        <div id="profAuthBox" class="panel auth-card">
+          <h3>Espace Professeur</h3>
+          <input type="email" id="profEmail" placeholder="Adresse e-mail">
+          <input type="password" id="profPassword" placeholder="Mot de passe (6+ car.)">
+          <button class="btn btn-primary" onclick="profLogin()">Se connecter</button>
+          <button class="btn btn-outline" style="margin-top:8px;" onclick="profSignup()">Créer un compte</button>
         </div>
 
         <div id="profDashBox" class="hidden">
-          <div class="panel" style="margin-bottom:18px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span style="font-size:14px;font-weight:600;color:#0f172a;" id="profEmailLabel"></span>
-            <button onclick="profLogout()" style="border:none;background:#fee2e2;color:#b91c1c;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:700;">Déconnexion</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <span id="profEmailLabel" style="font-weight:700;"></span>
+            <button onclick="profLogout()" style="border:none;background:#fee2e2;color:#b91c1c;padding:7px 12px;border-radius:8px;cursor:pointer;">Déconnexion</button>
           </div>
 
           <div class="prof-grid">
-            <!-- Colonne gauche : Création & Filtres -->
             <div class="panel">
-              <div class="section-title">Créer une salle de cours</div>
+              <h3>Nouvelle salle</h3>
               <div class="grid-2">
-                <div>
-                  <label class="filter-label" for="newRoomTrack">Filière</label>
-                  <select id="newRoomTrack" onchange="toggleNewRoomCohort()">
-                    <option value="Sciences Juridiques">Sciences Juridiques</option>
-                    <option value="Sciences Politiques">Sciences Politiques</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="filter-label" for="newRoomLevel">Niveau</label>
-                  <select id="newRoomLevel" onchange="toggleNewRoomCohort()">
-                    <option value="L1">Licence 1 (L1)</option>
-                    <option value="L2">Licence 2 (L2)</option>
-                    <option value="L3">Licence 3 (L3)</option>
-                  </select>
-                </div>
+                <select id="newRoomTrack" onchange="toggleNewRoomCohort()">
+                  <option value="Sciences Juridiques">Sciences Juridiques</option>
+                  <option value="Sciences Politiques">Sciences Politiques</option>
+                </select>
+                <select id="newRoomLevel" onchange="toggleNewRoomCohort()">
+                  <option value="L1">L1</option>
+                  <option value="L2">L2</option>
+                  <option value="L3">L3</option>
+                </select>
               </div>
               <div id="newRoomCohortWrap">
-                <label class="filter-label" for="newRoomCohort">Cohorte (Sciences Juridiques L1)</label>
                 <select id="newRoomCohort">
                   <option value="Cohorte A">Cohorte A</option>
                   <option value="Cohorte B">Cohorte B</option>
                 </select>
               </div>
-              <input type="text" id="newRoomName" maxlength="120" placeholder="Nom du cours (ex: Droit constitutionnel)">
-              <button class="btn btn-success" id="btnCreateRoom" onclick="createRoom()">Créer la salle &amp; générer un code</button>
-
-              <div class="section-title">Mes salles</div>
-              <div class="grid-3">
-                <select id="profFilterTrack" onchange="renderProfRoomsList()">
-                  <option value="ALL">Toutes filières</option>
-                  <option value="Sciences Juridiques">Sciences Juridiques</option>
-                  <option value="Sciences Politiques">Sciences Politiques</option>
-                </select>
-                <select id="profFilterLevel" onchange="renderProfRoomsList()">
-                  <option value="ALL">Tous niveaux</option>
-                  <option value="L1">L1</option>
-                  <option value="L2">L2</option>
-                  <option value="L3">L3</option>
-                </select>
-                <select id="profFilterCohort" onchange="renderProfRoomsList()">
-                  <option value="ALL">Toutes cohortes</option>
-                  <option value="Cohorte A">Cohorte A</option>
-                  <option value="Cohorte B">Cohorte B</option>
-                </select>
-              </div>
-              <div id="profRoomsList"></div>
+              <input type="text" id="newRoomName" placeholder="Nom du cours">
+              <button class="btn btn-success" onclick="createRoom()">Créer la salle</button>
+              <div id="profRoomsList" style="margin-top:14px;"></div>
             </div>
 
-            <!-- Colonne droite : Salle active & Questions -->
             <div class="panel">
-              <div id="profEmptyState" style="padding:36px 14px;text-align:center;color:var(--muted);">
-                <div style="font-size:17px;font-weight:700;color:var(--ucad-deep);margin-bottom:6px;">Aucune salle ouverte</div>
-                <div style="font-size:14px;">Crée une salle ou sélectionne-en une dans la liste pour afficher le code au tableau et lire les questions.</div>
-              </div>
-
+              <div id="profEmptyState" class="meta">Sélectionne ou crée une salle.</div>
               <div id="profActiveRoom" class="hidden">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
-                  <div>
-                    <strong id="activeRoomName" style="font-size:21px;color:var(--ucad-ink);"></strong>
-                    <div style="margin-top:6px;">
-                      <span class="level-badge" id="activeRoomTrackLevel"></span>
-                      <span class="cohort-badge hidden" id="activeRoomCohortBadge"></span>
-                      <span class="status-open" id="activeRoomStatus">Ouverte</span>
-                    </div>
-                    <div class="meta" id="activeCourseDate"></div>
-                  </div>
-                  <div class="code-hero">
-                    <span id="activeRoomCode"></span>
-                    <button class="copy-btn" onclick="copyActiveCode()">Copier</button>
-                  </div>
-                </div>
-
+                <strong id="activeRoomName" style="font-size:20px;"></strong>
+                <div class="meta">Code : <b id="activeRoomCode"></b></div>
                 <div class="row-actions">
                   <button class="btn btn-warn" onclick="rotateRoomCode()">Nouveau code</button>
-                  <button class="btn btn-danger" id="btnToggleRoom" onclick="toggleRoomState()">Fermer la salle</button>
-                  <button class="btn btn-outline" style="margin-top:0;" onclick="exportQuestionsCsv()">Exporter CSV</button>
+                  <button class="btn btn-danger" id="btnToggleRoom" onclick="toggleRoomState()">Fermer</button>
                 </div>
-
-                <div class="section-title">Historique des codes</div>
-                <div id="profCodeHistory" class="meta"></div>
-
-                <div class="section-title">Questions des étudiants (traçabilité date &amp; heure)</div>
-                <div id="profQuestionsList"></div>
+                <div id="profQuestionsList" style="margin-top:14px;"></div>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <div class="footer-note">Voix d'Amphi • Faculté des Sciences Juridiques et Politiques (FSJP) — UCAD</div>
     </div>
   </div>
-
-  <div id="toast" class="toast hidden"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc, getDocs, collection, addDoc, onSnapshot, updateDoc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, collection, addDoc, onSnapshot, updateDoc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDITmvnYQ3lCWTH-rejb5DhLDkDX_COrYk",
@@ -569,552 +199,139 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let profRoomsCache = [];
-    let activeRoomId = null;
-    let activeRoomData = null;
-    let activeQuestionsCache = [];
-    let studentRoomId = null;
-    let studentEnteredCode = null;
-    let lastSendAt = 0;
+    let activeRoomId = null, activeRoomData = null, studentRoomId = null, studentEnteredCode = null;
+    let unsubProfRooms = null, unsubRoomDoc = null, unsubQuestions = null, unsubStudentRoom = null;
 
-    let unsubProfRooms = null;
-    let unsubRoomDoc = null;
-    let unsubQuestions = null;
-    let unsubStudentRoom = null;
-
-    function requiresCohort(track, level) {
-      return track === "Sciences Juridiques" && level === "L1";
-    }
-
-    window.toggleStudentCohort = function() {
-      const trk = document.getElementById('studentTrack').value;
-      const lvl = document.getElementById('studentLevel').value;
-      document.getElementById('studentCohortWrap').classList.toggle('hidden', !requiresCohort(trk, lvl));
-      document.getElementById('studentRoomCode').placeholder = requiresCohort(trk, lvl)
-        ? "Ex: SJ-L1-A-4821"
-        : `Ex: ${trackShort(trk)}-${lvl}-4821`;
-    };
-
-    window.toggleNewRoomCohort = function() {
-      const trk = document.getElementById('newRoomTrack').value;
-      const lvl = document.getElementById('newRoomLevel').value;
-      document.getElementById('newRoomCohortWrap').classList.toggle('hidden', !requiresCohort(trk, lvl));
-    };
-
-    toggleStudentCohort();
-    toggleNewRoomCohort();
-
-    function updateNetworkUI() {
-      const bar = document.getElementById('netBar');
-      const txt = document.getElementById('netStatusText');
-      if (navigator.onLine) {
-        bar.classList.remove('offline');
-        txt.textContent = "Connexion active";
-      } else {
-        bar.classList.add('offline');
-        txt.textContent = "Hors ligne — vérifie ta connexion";
-      }
-    }
-    window.addEventListener('online', updateNetworkUI);
-    window.addEventListener('offline', updateNetworkUI);
-    updateNetworkUI();
-
-    function trackShort(track) {
-      return track === "Sciences Politiques" ? "SP" : "SJ";
-    }
-
-    function cohortShort(cohort) {
-      if (cohort === "Cohorte A") return "A";
-      if (cohort === "Cohorte B") return "B";
-      return "";
-    }
-
-    function generateCode(track, level, cohort) {
+    const reqCohort = (t, l) => t === "Sciences Juridiques" && l === "L1";
+    const tShort = (t) => t === "Sciences Politiques" ? "SP" : "SJ";
+    const cShort = (c) => c === "Cohorte A" ? "A" : c === "Cohorte B" ? "B" : "";
+    const genCode = (t, l, c) => {
       const n = Math.floor(1000 + Math.random() * 9000);
-      const c = requiresCohort(track, level) ? cohortShort(cohort) : "";
-      return c ? `${trackShort(track)}-${level}-${c}-${n}` : `${trackShort(track)}-${level}-${n}`;
-    }
-
-    function formatDateTime(ts) {
-      if (!ts) return "En cours...";
-      const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
-      if (Number.isNaN(d.getTime())) return "";
-      return d.toLocaleString("fr-FR", {
-        day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
-      });
-    }
-
-    function formatDateOnly(ts) {
-      if (!ts) return "Aujourd'hui";
-      const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
-      if (Number.isNaN(d.getTime())) return "";
-      return d.toLocaleDateString("fr-FR", {
-        weekday: "long", day: "2-digit", month: "long", year: "numeric"
-      });
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.add('hidden'), 3000);
-    }
-
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text || '';
-      return div.innerHTML;
-    }
-
-    function friendlyAuthError(err) {
-      const code = err?.code || "";
-      if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) {
-        return "E-mail ou mot de passe incorrect.";
-      }
-      if (code.includes("email-already-in-use")) return "Cet e-mail a déjà un compte professeur.";
-      if (code.includes("invalid-email")) return "Adresse e-mail invalide.";
-      if (code.includes("weak-password")) return "Mot de passe trop court (6 caractères min.).";
-      return err?.message || "Erreur d'authentification.";
-    }
-
-    window.copyActiveCode = async function() {
-      const code = activeRoomData?.activeCode;
-      if (!code) return;
-      try {
-        await navigator.clipboard.writeText(code);
-        showToast("Code copié : " + code);
-      } catch {
-        showToast("Code : " + code);
-      }
+      const co = reqCohort(t, l) ? cShort(c) : "";
+      return co ? `${tShort(t)}-${l}-${co}-${n}` : `${tShort(t)}-${l}-${n}`;
     };
+    const esc = (s) => { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; };
 
-    window.switchMode = function(mode) {
-      document.getElementById('viewEtudiant').classList.toggle('hidden', mode !== 'etudiant');
-      document.getElementById('viewProf').classList.toggle('hidden', mode !== 'prof');
-      document.getElementById('tabEtudiant').classList.toggle('active', mode === 'etudiant');
-      document.getElementById('tabProf').classList.toggle('active', mode === 'prof');
+    window.toggleStudentCohort = () => document.getElementById("studentCohortWrap").classList.toggle("hidden", !reqCohort(studentTrack.value, studentLevel.value));
+    window.toggleNewRoomCohort = () => document.getElementById("newRoomCohortWrap").classList.toggle("hidden", !reqCohort(newRoomTrack.value, newRoomLevel.value));
+    window.switchMode = (m) => {
+      viewEtudiant.classList.toggle("hidden", m !== "etudiant");
+      viewProf.classList.toggle("hidden", m !== "prof");
+      tabEtudiant.classList.toggle("active", m === "etudiant");
+      tabProf.classList.toggle("active", m === "prof");
     };
 
     onAuthStateChanged(auth, (user) => {
       if (unsubProfRooms) { unsubProfRooms(); unsubProfRooms = null; }
-      if (user) {
-        document.getElementById('profAuthBox').classList.add('hidden');
-        document.getElementById('profDashBox').classList.remove('hidden');
-        document.getElementById('profEmailLabel').textContent = user.email;
-        loadProfRooms(user.uid);
-      } else {
-        profRoomsCache = [];
-        activeRoomId = null;
-        activeQuestionsCache = [];
-        document.getElementById('questionCounter').classList.add('hidden');
-        document.getElementById('profActiveRoom').classList.add('hidden');
-        document.getElementById('profEmptyState').classList.remove('hidden');
-        document.getElementById('profAuthBox').classList.remove('hidden');
-        document.getElementById('profDashBox').classList.add('hidden');
-      }
-    });
-
-    window.profLogin = async function() {
-      const email = document.getElementById('profEmail').value.trim();
-      const pass = document.getElementById('profPassword').value;
-      if (!email || !pass) return alert("Renseigne l'e-mail et le mot de passe.");
-      const btn = document.getElementById('btnLogin');
-      btn.disabled = true;
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        showToast("Connexion réussie.");
-      } catch (e) {
-        alert(friendlyAuthError(e));
-      } finally {
-        btn.disabled = false;
-      }
-    };
-
-    window.profSignup = async function() {
-      const email = document.getElementById('profEmail').value.trim();
-      const pass = document.getElementById('profPassword').value;
-      if (!email || pass.length < 6) return alert("E-mail requis et mot de passe de 6 caractères min.");
-      const btn = document.getElementById('btnSignup');
-      btn.disabled = true;
-      try {
-        await createUserWithEmailAndPassword(auth, email, pass);
-        showToast("Compte professeur créé.");
-      } catch (e) {
-        alert(friendlyAuthError(e));
-      } finally {
-        btn.disabled = false;
-      }
-    };
-
-    window.profLogout = async function() {
-      if (unsubRoomDoc) { unsubRoomDoc(); unsubRoomDoc = null; }
-      if (unsubQuestions) { unsubQuestions(); unsubQuestions = null; }
-      await signOut(auth);
-    };
-
-    window.createRoom = async function() {
-      if (!auth.currentUser) return;
-      const track = document.getElementById('newRoomTrack').value;
-      const level = document.getElementById('newRoomLevel').value;
-      const cohort = requiresCohort(track, level) ? document.getElementById('newRoomCohort').value : "";
-      const name = document.getElementById('newRoomName').value.trim();
-      if (!name) return alert("Écris le nom du cours.");
-      const btn = document.getElementById('btnCreateRoom');
-      btn.disabled = true;
-      try {
-        const code = generateCode(track, level, cohort);
-        const nowIso = new Date().toISOString();
-        const refDoc = await addDoc(collection(db, "rooms"), {
-          name,
-          track,
-          level,
-          cohort,
-          ownerId: auth.currentUser.uid,
-          activeCode: code,
-          isOpen: true,
-          courseDate: serverTimestamp(),
-          codeHistory: [{ code, issuedAt: nowIso, expiredAt: null }]
-        });
-        document.getElementById('newRoomName').value = '';
-        showToast(`Salle créée (${level}${cohort ? ' ' + cohort : ''}) — Code : ${code}`);
-        openProfRoom(refDoc.id);
-      } catch (e) {
-        alert("Erreur création salle : " + (e.message || e));
-      } finally {
-        btn.disabled = false;
-      }
-    };
-
-    function loadProfRooms(uid) {
-      const q = query(collection(db, "rooms"), where("ownerId", "==", uid));
-      unsubProfRooms = onSnapshot(q, (snap) => {
-        profRoomsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderProfRoomsList();
-      }, (err) => {
-        alert("Erreur chargement salles : " + err.message);
-      });
-    }
-
-    window.renderProfRoomsList = function() {
-      const fTrack = document.getElementById('profFilterTrack').value;
-      const fLevel = document.getElementById('profFilterLevel').value;
-      const fCohort = document.getElementById('profFilterCohort').value;
-      const container = document.getElementById('profRoomsList');
-
-      const filtered = profRoomsCache.filter(r => {
-        const trk = r.track || "Sciences Juridiques";
-        const lvl = r.level || "L1";
-        const coh = r.cohort || "";
-        return (fTrack === "ALL" || trk === fTrack)
-          && (fLevel === "ALL" || lvl === fLevel)
-          && (fCohort === "ALL" || coh === fCohort);
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = '<p style="font-size:13px;color:#64748b;">Aucune salle trouvée pour ce filtre.</p>';
+      if (!user) {
+        profAuthBox.classList.remove("hidden"); profDashBox.classList.add("hidden");
         return;
       }
+      profAuthBox.classList.add("hidden"); profDashBox.classList.remove("hidden");
+      profEmailLabel.textContent = user.email;
+      unsubProfRooms = onSnapshot(query(collection(db, "rooms"), where("ownerId", "==", user.uid)), (snap) => {
+        const rooms = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        profRoomsList.innerHTML = rooms.map(r => `
+          <div class="card" style="cursor:pointer;" onclick="openProfRoom('${r.id}')">
+            <strong>${esc(r.name)}</strong> <span class="meta">${esc(r.activeCode)} • ${r.isOpen ? "Ouverte" : "Fermée"}</span>
+          </div>`).join("");
+      });
+    });
 
-      container.innerHTML = filtered.map(r => {
-        const statusHtml = r.isOpen
-          ? `<span class="status-open">Ouverte</span>`
-          : `<span class="status-closed">Fermée</span>`;
-        const trk = r.track || "Sciences Juridiques";
-        const lvl = r.level || "L1";
-        const cohHtml = r.cohort ? `<span class="cohort-badge">${escapeHtml(r.cohort)}</span>` : "";
-        return `<div class="card ${r.isOpen ? '' : 'closed'}" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="openProfRoom('${r.id}')">
-          <div>
-            <strong>${escapeHtml(r.name)}</strong>
-            <span class="level-badge">${escapeHtml(trackShort(trk))} • ${escapeHtml(lvl)}</span>
-            ${cohHtml}
-            ${statusHtml}<br>
-            <span class="room-badge" style="margin-top:6px;">${escapeHtml(r.activeCode)}</span>
-            <div class="meta">${escapeHtml(trk)}${r.cohort ? ' • ' + escapeHtml(r.cohort) : ''} — ${escapeHtml(formatDateOnly(r.courseDate))}</div>
-          </div>
-          <span style="color:var(--ucad-deep);font-weight:800;">Ouvrir</span>
-        </div>`;
-      }).join('');
+    window.profLogin = () => signInWithEmailAndPassword(auth, profEmail.value.trim(), profPassword.value).catch(e => alert(e.message));
+    window.profSignup = () => createUserWithEmailAndPassword(auth, profEmail.value.trim(), profPassword.value).catch(e => alert(e.message));
+    window.profLogout = () => signOut(auth);
+
+    window.createRoom = async () => {
+      if (!auth.currentUser || !newRoomName.value.trim()) return;
+      const track = newRoomTrack.value, level = newRoomLevel.value;
+      const cohort = reqCohort(track, level) ? newRoomCohort.value : "";
+      const refDoc = await addDoc(collection(db, "rooms"), {
+        name: newRoomName.value.trim(), track, level, cohort,
+        ownerId: auth.currentUser.uid, activeCode: genCode(track, level, cohort), isOpen: true
+      });
+      newRoomName.value = "";
+      openProfRoom(refDoc.id);
     };
 
-    window.openProfRoom = function(roomId) {
+    window.openProfRoom = (roomId) => {
       activeRoomId = roomId;
-      document.getElementById('profEmptyState').classList.add('hidden');
-      document.getElementById('profActiveRoom').classList.remove('hidden');
-
+      profEmptyState.classList.add("hidden"); profActiveRoom.classList.remove("hidden");
       if (unsubRoomDoc) unsubRoomDoc();
       if (unsubQuestions) unsubQuestions();
-
       unsubRoomDoc = onSnapshot(doc(db, "rooms", roomId), (snap) => {
         if (!snap.exists()) return;
         activeRoomData = snap.data();
-        renderProfRoomHeader(activeRoomData);
+        activeRoomName.textContent = activeRoomData.name;
+        activeRoomCode.textContent = activeRoomData.activeCode;
+        btnToggleRoom.textContent = activeRoomData.isOpen ? "Fermer" : "Rouvrir";
       });
-
-      const qRef = query(collection(db, "rooms", roomId, "questions"), orderBy("createdAt", "desc"));
-      unsubQuestions = onSnapshot(qRef, (snap) => {
-        activeQuestionsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        const counter = document.getElementById('questionCounter');
-        counter.classList.remove('hidden');
-        counter.textContent = `• ${activeQuestionsCache.length} question(s)`;
-
-        const list = document.getElementById('profQuestionsList');
-        if (activeQuestionsCache.length === 0) {
-          list.innerHTML = '<p style="font-size:14px;color:#64748b;">Aucune question reçue pour cette salle.</p>';
-          return;
-        }
-        list.innerHTML = activeQuestionsCache.map(item => {
-          const qDate = formatDateTime(item.createdAt);
-          const rDate = item.repliedAt ? formatDateTime(item.repliedAt) : '';
+      unsubQuestions = onSnapshot(query(collection(db, "rooms", roomId, "questions"), orderBy("createdAt", "desc")), (snap) => {
+        profQuestionsList.innerHTML = snap.docs.map(d => {
+          const q = d.data();
           return `<div class="card">
-            <strong style="font-size:15px;">${escapeHtml(item.nom)} :</strong> <span style="font-size:15px;">${escapeHtml(item.texte)}</span>
-            <div class="meta">Envoyée le ${escapeHtml(qDate)} • Code : ${escapeHtml(item.codeUsed || '')}</div>
-            ${item.reponse
-              ? `<div class="reply"><strong>Ta réponse :</strong> ${escapeHtml(item.reponse)}<div class="meta">Répondu le ${escapeHtml(rDate)}</div></div>`
-              : `<input type="text" id="rep-${item.id}" maxlength="1000" placeholder="Ta réponse..." style="margin-top:10px;">
-                 <button class="btn btn-success" onclick="replyQuestion('${item.id}')">Envoyer la réponse</button>`}
+            <strong>${esc(q.nom || "Étudiant")}</strong>
+            <div style="margin-top:4px;">${esc(q.texte)}</div>
+            ${q.reponse ? `<div class="reply">${esc(q.reponse)}</div>` :
+              `<input type="text" id="rep-${d.id}" placeholder="Réponse..." style="margin-top:8px;">
+               <button class="btn btn-success" onclick="replyQuestion('${d.id}')">Répondre</button>`}
           </div>`;
-        }).join('');
-      }, (err) => {
-        alert("Erreur lecture questions : " + err.message);
+        }).join("");
       });
     };
 
-    function renderProfRoomHeader(r) {
-      const trk = r.track || "Sciences Juridiques";
-      const lvl = r.level || "L1";
-      document.getElementById('activeRoomName').textContent = r.name;
-      document.getElementById('activeRoomTrackLevel').textContent = `${trk} • ${lvl}`;
-      const cohBadge = document.getElementById('activeRoomCohortBadge');
-      if (r.cohort) {
-        cohBadge.textContent = r.cohort;
-        cohBadge.classList.remove('hidden');
-      } else {
-        cohBadge.classList.add('hidden');
-      }
-      document.getElementById('activeRoomCode').textContent = r.activeCode;
-      document.getElementById('activeCourseDate').textContent = "Date du cours : " + formatDateOnly(r.courseDate);
-
-      const statusEl = document.getElementById('activeRoomStatus');
-      const toggleBtn = document.getElementById('btnToggleRoom');
-      if (r.isOpen) {
-        statusEl.className = "status-open";
-        statusEl.textContent = "Ouverte";
-        toggleBtn.textContent = "Fermer la salle";
-      } else {
-        statusEl.className = "status-closed";
-        statusEl.textContent = "Fermée";
-        toggleBtn.textContent = "Rouvrir la salle";
-      }
-
-      const history = Array.isArray(r.codeHistory) ? r.codeHistory : [];
-      document.getElementById('profCodeHistory').innerHTML = history.slice().reverse().map(h => {
-        const state = h.expiredAt ? `Expiré le ${formatDateTime(h.expiredAt)}` : "Actif (au tableau)";
-        return `• <b>${escapeHtml(h.code)}</b> — Créé le ${escapeHtml(formatDateTime(h.issuedAt))} (${escapeHtml(state)})`;
-      }).join("<br>");
-    }
-
-    window.rotateRoomCode = async function() {
+    window.rotateRoomCode = async () => {
       if (!activeRoomId || !activeRoomData) return;
-      const nowIso = new Date().toISOString();
-      const newCode = generateCode(
-        activeRoomData.track || "Sciences Juridiques",
-        activeRoomData.level || "L1",
-        activeRoomData.cohort || ""
-      );
-      const updatedHistory = (activeRoomData.codeHistory || []).map(h =>
-        h.expiredAt ? h : { ...h, expiredAt: nowIso }
-      );
-      updatedHistory.push({ code: newCode, issuedAt: nowIso, expiredAt: null });
-
-      try {
-        await updateDoc(doc(db, "rooms", activeRoomId), {
-          activeCode: newCode,
-          isOpen: true,
-          courseDate: serverTimestamp(),
-          codeHistory: updatedHistory
-        });
-        showToast("Nouveau code : " + newCode);
-      } catch (e) {
-        alert("Erreur rotation code : " + e.message);
-      }
+      await updateDoc(doc(db, "rooms", activeRoomId), {
+        activeCode: genCode(activeRoomData.track, activeRoomData.level, activeRoomData.cohort || ""),
+        isOpen: true
+      });
     };
-
-    window.toggleRoomState = async function() {
+    window.toggleRoomState = async () => {
       if (!activeRoomId || !activeRoomData) return;
-      const nextOpen = !activeRoomData.isOpen;
-      try {
-        await updateDoc(doc(db, "rooms", activeRoomId), {
-          isOpen: nextOpen,
-          closedAt: nextOpen ? null : serverTimestamp()
-        });
-        showToast(nextOpen ? "Salle rouverte." : "Salle fermée.");
-      } catch (e) {
-        alert("Erreur état salle : " + e.message);
-      }
+      await updateDoc(doc(db, "rooms", activeRoomId), { isOpen: !activeRoomData.isOpen });
     };
-
-    window.replyQuestion = async function(qId) {
-      const input = document.getElementById('rep-' + qId);
-      const val = (input?.value || '').trim();
+    window.replyQuestion = async (qId) => {
+      const val = (document.getElementById("rep-" + qId)?.value || "").trim();
       if (!val) return;
-      try {
-        await updateDoc(doc(db, "rooms", activeRoomId, "questions", qId), {
-          reponse: val,
-          repliedAt: serverTimestamp()
-        });
-        showToast("Réponse enregistrée.");
-      } catch (e) {
-        alert("Erreur réponse : " + e.message);
-      }
+      await updateDoc(doc(db, "rooms", activeRoomId, "questions", qId), { reponse: val });
     };
 
-    window.exportQuestionsCsv = function() {
-      if (!activeRoomData || activeQuestionsCache.length === 0) {
-        return alert("Aucune question à exporter.");
-      }
-      const csvCell = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
-      const rows = [
-        ["Filiere", "Niveau", "Cohorte", "Cours", "Code", "Etudiant", "Question", "Date_Question", "Reponse", "Date_Reponse"].map(csvCell).join(";")
-      ];
-      activeQuestionsCache.forEach(q => {
-        rows.push([
-          activeRoomData.track || "Sciences Juridiques",
-          activeRoomData.level || "L1",
-          activeRoomData.cohort || "",
-          activeRoomData.name,
-          q.codeUsed || activeRoomData.activeCode,
-          q.nom,
-          q.texte,
-          formatDateTime(q.createdAt),
-          q.reponse,
-          q.repliedAt ? formatDateTime(q.repliedAt) : ""
-        ].map(csvCell).join(";"));
-      });
-      const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `voix-amphi-${activeRoomData.activeCode}-${Date.now()}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Export CSV téléchargé.");
-    };
-
-    window.joinRoom = async function() {
-      const selectedTrack = document.getElementById('studentTrack').value;
-      const selectedLevel = document.getElementById('studentLevel').value;
-      const selectedCohort = requiresCohort(selectedTrack, selectedLevel) ? document.getElementById('studentCohort').value : "";
-      const code = document.getElementById('studentRoomCode').value.trim().toUpperCase();
+    window.joinRoom = async () => {
+      const code = studentRoomCode.value.trim().toUpperCase();
       if (!code) return alert("Entre le code du cours.");
-      const btn = document.getElementById('btnJoinRoom');
-      btn.disabled = true;
-      try {
-        const q = query(collection(db, "rooms"), where("activeCode", "==", code));
-        const res = await getDocs(q);
-        if (res.empty) return alert("Code invalide ou expiré.");
-
-        const snap = res.docs[0];
-        const data = snap.data();
-        if (!data.isOpen) return alert("Cette salle est fermée par le professeur.");
-
-        const roomTrack = data.track || "Sciences Juridiques";
-        const roomLevel = data.level || "L1";
-        const roomCohort = data.cohort || "";
-        if (roomTrack !== selectedTrack || roomLevel !== selectedLevel || (requiresCohort(roomTrack, roomLevel) && roomCohort && roomCohort !== selectedCohort)) {
-          return alert(`Ce code appartient à : ${roomTrack} (${roomLevel}${roomCohort ? ' - ' + roomCohort : ''}). Vérifie ta filière, ton niveau et ta cohorte.`);
-        }
-
-        studentRoomId = snap.id;
-        studentEnteredCode = code;
-        document.getElementById('joinRoomBox').classList.add('hidden');
-        document.getElementById('studentRoomArea').classList.remove('hidden');
-        document.getElementById('studentStatus').textContent = '';
-
-        if (unsubStudentRoom) unsubStudentRoom();
-        unsubStudentRoom = onSnapshot(doc(db, "rooms", studentRoomId), (docSnap) => {
-          if (!docSnap.exists()) return;
-          const r = docSnap.data();
-          const codeStillValid = r.activeCode === studentEnteredCode && r.isOpen;
-
-          document.getElementById('studentRoomTitle').textContent = `${r.name} (${studentEnteredCode})`;
-          document.getElementById('studentRoomBadge').textContent = `${trackShort(r.track || "Sciences Juridiques")} • ${r.level || "L1"}`;
-          const sCoh = document.getElementById('studentCohortBadge');
-          if (r.cohort) {
-            sCoh.textContent = r.cohort;
-            sCoh.classList.remove('hidden');
-          } else {
-            sCoh.classList.add('hidden');
-          }
-          document.getElementById('studentCourseDate').textContent = `${r.track || "Sciences Juridiques"}${r.cohort ? ' • ' + r.cohort : ''} — Séance du ${formatDateOnly(r.courseDate)}`;
-
-          const st = document.getElementById('studentRoomStatus');
-          if (codeStillValid) {
-            st.className = "status-open";
-            st.textContent = "Ouverte";
-            document.getElementById('studentClosedBanner').classList.add('hidden');
-            document.getElementById('studentQuestionForm').classList.remove('hidden');
-          } else {
-            st.className = "status-closed";
-            st.textContent = r.isOpen ? "Code expiré" : "Fermée";
-            document.getElementById('studentClosedBanner').classList.remove('hidden');
-            document.getElementById('studentQuestionForm').classList.add('hidden');
-          }
-        });
-        showToast("Salle rejointe.");
-      } catch (e) {
-        alert("Erreur connexion salle : " + e.message);
-      } finally {
-        btn.disabled = false;
-      }
+      const res = await getDocs(query(collection(db, "rooms"), where("activeCode", "==", code)));
+      if (res.empty) return alert("Code invalide.");
+      const snap = res.docs[0];
+      if (!snap.data().isOpen) return alert("Salle fermée.");
+      studentRoomId = snap.id; studentEnteredCode = code;
+      joinRoomBox.classList.add("hidden"); studentRoomArea.classList.remove("hidden");
+      if (unsubStudentRoom) unsubStudentRoom();
+      unsubStudentRoom = onSnapshot(doc(db, "rooms", studentRoomId), (s) => {
+        if (!s.exists()) return;
+        const r = s.data(), ok = r.isOpen && r.activeCode === studentEnteredCode;
+        studentRoomTitle.textContent = `${r.name} (${studentEnteredCode})`;
+        studentClosedBanner.classList.toggle("hidden", ok);
+        studentQuestionForm.classList.toggle("hidden", !ok);
+      });
     };
-
-    window.leaveRoom = function() {
-      studentRoomId = null;
-      studentEnteredCode = null;
-      if (unsubStudentRoom) { unsubStudentRoom(); unsubStudentRoom = null; }
-      document.getElementById('joinRoomBox').classList.remove('hidden');
-      document.getElementById('studentRoomArea').classList.add('hidden');
+    window.leaveRoom = () => {
+      studentRoomId = null; studentEnteredCode = null;
+      if (unsubStudentRoom) unsubStudentRoom();
+      joinRoomBox.classList.remove("hidden"); studentRoomArea.classList.add("hidden");
     };
-
-    window.sendQuestion = async function() {
-      if (!studentRoomId || !studentEnteredCode) return;
-      if (Date.now() - lastSendAt < 3000) return alert("Attends 3 secondes avant d'envoyer une autre question.");
-
-      const nom = (document.getElementById('studentName').value.trim() || "Étudiant anonyme").slice(0, 80);
-      const texte = document.getElementById('studentQuestion').value.trim();
-      if (!texte) return alert("Écris une question d'abord.");
-
-      const btn = document.getElementById('btnSendQ');
-      btn.disabled = true;
-      btn.textContent = "Envoi...";
-
-      try {
-        const roomSnap = await getDoc(doc(db, "rooms", studentRoomId));
-        const roomData = roomSnap.data();
-        if (!roomData || !roomData.isOpen || roomData.activeCode !== studentEnteredCode) {
-          alert("Ce code a expiré ou la salle est fermée.");
-          return;
-        }
-
-        await addDoc(collection(db, "rooms", studentRoomId, "questions"), {
-          nom,
-          texte,
-          reponse: '',
-          codeUsed: studentEnteredCode,
-          createdAt: serverTimestamp()
-        });
-        lastSendAt = Date.now();
-        document.getElementById('studentQuestion').value = '';
-        document.getElementById('studentStatus').textContent = "Question envoyée en privé (horodatée).";
-        showToast("Question envoyée.");
-      } catch (e) {
-        alert("Envoi impossible (vérifie le code ou le réseau) : " + e.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Envoyer en privé au prof";
-      }
+    window.sendQuestion = async () => {
+      const texte = studentQuestion.value.trim();
+      if (!texte || !studentRoomId) return;
+      const snap = await getDoc(doc(db, "rooms", studentRoomId));
+      const r = snap.data();
+      if (!r?.isOpen || r.activeCode !== studentEnteredCode) return alert("Code expiré.");
+      await addDoc(collection(db, "rooms", studentRoomId, "questions"), {
+        nom: studentName.value.trim() || "Étudiant",
+        texte, reponse: "", codeUsed: studentEnteredCode, createdAt: serverTimestamp()
+      });
+      studentQuestion.value = "";
+      studentStatus.textContent = "Question envoyée.";
     };
   </script>
 </body>
