@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amphi Questions</title>
+  <title>Amphi Questions - FSJP</title>
   <style>
     * { box-sizing: border-box; font-family: Arial, sans-serif; }
     body { background: #f2f4f8; margin: 0; padding: 15px; display: flex; justify-content: center; }
     .box { background: white; width: 100%; max-width: 480px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
     h1 { text-align: center; font-size: 22px; margin-top: 0; color: #1e293b; }
     .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-    .tab { flex: 1; padding: 12px; border: none; border-radius: 8px; background: #e2e8f0; font-weight: bold; cursor: pointer; }
+    .tab { flex: 1; padding: 12px; border: none; border-radius: 8px; background: #e2e8f0; font-weight: bold; cursor: pointer; font-size: 15px; }
     .tab.active { background: #2563eb; color: white; }
     input, textarea { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
     button.send { width: 100%; padding: 12px; background: #16a34a; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
-    .card { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px; border-radius: 6px; margin-top: 12px; }
+    button.send:active { opacity: 0.85; }
+    .card { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px; border-radius: 6px; margin-top: 12px; word-wrap: break-word; }
     .reply { background: #dcfce7; padding: 8px; border-radius: 6px; margin-top: 8px; color: #166534; }
     .hidden { display: none; }
-    .note { font-size: 12px; color: #64748b; text-align: center; margin-top: 15px; }
+    .status { font-size: 12px; color: #16a34a; text-align: center; margin-top: 15px; font-weight: bold; }
   </style>
 </head>
 <body>
@@ -33,7 +34,7 @@
     <div id="etudiant">
       <input type="text" id="nom" placeholder="Ton nom ou prénom (facultatif)">
       <textarea id="question" rows="3" placeholder="Écris ta question pour le professeur..."></textarea>
-      <button class="send" onclick="envoyerQuestion()">Envoyer la question</button>
+      <button class="send" id="btnEnvoyer" onclick="envoyerQuestion()">Envoyer la question</button>
       <div id="listeEtudiant"></div>
     </div>
 
@@ -42,43 +43,91 @@
       <div id="listeProf"></div>
     </div>
 
-    <div class="note">
-      Version de test (enregistrée sur ce téléphone).<br>
-      Une fois en ligne, on ajoutera le lien temps réel entre les téléphones.
-    </div>
+    <div class="status" id="statusText">Connexion en temps réel...</div>
   </div>
 
-  <script>
-    let questions = JSON.parse(localStorage.getItem('amphi_q') || '[]');
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-    function save() {
-      localStorage.setItem('amphi_q', JSON.stringify(questions));
+    const firebaseConfig = {
+      apiKey: "AIzaSyDITmvnYQ3lCWTH-rejb5DhLDkDX_COrYk",
+      authDomain: "amphi-fsjp-35d75.firebaseapp.com",
+      projectId: "amphi-fsjp-35d75",
+      storageBucket: "amphi-fsjp-35d75.firebasestorage.app",
+      messagingSenderId: "1087577212735",
+      appId: "1:1087577212735:web:ed7c506689d3c13ee5f58a"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const questionsRef = collection(db, "questions");
+
+    let questions = [];
+
+    // Écoute en temps réel
+    const q = query(questionsRef, orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      questions = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById('statusText').textContent = "En direct (connecté)";
       afficher();
-    }
+    }, (error) => {
+      console.error(error);
+      document.getElementById('statusText').style.color = "#dc2626";
+      document.getElementById('statusText').textContent = "Erreur de connexion à la base de données.";
+    });
 
-    function switchTab(mode) {
+    window.switchTab = function(mode) {
       document.getElementById('etudiant').classList.toggle('hidden', mode !== 'etudiant');
       document.getElementById('prof').classList.toggle('hidden', mode !== 'prof');
       document.getElementById('btnEtudiant').classList.toggle('active', mode === 'etudiant');
       document.getElementById('btnProf').classList.toggle('active', mode === 'prof');
       afficher();
-    }
+    };
 
-    function envoyerQuestion() {
+    window.envoyerQuestion = async function() {
       const nom = document.getElementById('nom').value.trim() || 'Étudiant anonyme';
       const texte = document.getElementById('question').value.trim();
       if (!texte) return alert('Écris une question d’abord !');
-      questions.unshift({ id: Date.now(), nom, texte, reponse: '' });
-      document.getElementById('question').value = '';
-      save();
-    }
 
-    function repondre(id) {
-      const rep = document.getElementById('rep-' + id).value.trim();
+      const btn = document.getElementById('btnEnvoyer');
+      btn.disabled = true;
+      btn.textContent = "Envoi...";
+
+      try {
+        await addDoc(questionsRef, {
+          nom: nom,
+          texte: texte,
+          reponse: '',
+          createdAt: serverTimestamp()
+        });
+        document.getElementById('question').value = '';
+      } catch (e) {
+        alert("Erreur lors de l'envoi : " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Envoyer la question";
+      }
+    };
+
+    window.repondre = async function(id) {
+      const repInput = document.getElementById('rep-' + id);
+      const rep = repInput.value.trim();
       if (!rep) return;
-      const q = questions.find(item => item.id === id);
-      if (q) q.reponse = rep;
-      save();
+
+      try {
+        const docRef = doc(db, "questions", id);
+        await updateDoc(docRef, { reponse: rep });
+      } catch (e) {
+        alert("Erreur lors de la réponse : " + e.message);
+      }
+    };
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
     }
 
     function afficher() {
@@ -87,23 +136,25 @@
 
       le.innerHTML = questions.map(q => `
         <div class="card">
-          <strong>${q.nom} :</strong> ${q.texte}
-          ${q.reponse ? `<div class="reply"><strong>Prof :</strong> ${q.reponse}</div>` : `<div style="font-size:12px;color:#64748b;margin-top:5px;">En attente de réponse...</div>`}
+          <strong>${escapeHtml(q.nom)} :</strong> ${escapeHtml(q.texte)}
+          ${q.reponse
+            ? `<div class="reply"><strong>Prof :</strong> ${escapeHtml(q.reponse)}</div>`
+            : `<div style="font-size:12px;color:#64748b;margin-top:5px;">En attente de réponse...</div>`}
         </div>
       `).join('');
 
-      lp.innerHTML = questions.length === 0 ? '<p style="text-align:center;color:#64748b;">Aucune question pour le moment.</p>' : questions.map(q => `
+      lp.innerHTML = questions.length === 0
+        ? '<p style="text-align:center;color:#64748b;">Aucune question pour le moment.</p>'
+        : questions.map(q => `
         <div class="card">
-          <strong>${q.nom} :</strong> ${q.texte}
+          <strong>${escapeHtml(q.nom)} :</strong> ${escapeHtml(q.texte)}
           ${q.reponse
-            ? `<div class="reply"><strong>Ta réponse :</strong> ${q.reponse}</div>`
+            ? `<div class="reply"><strong>Ta réponse :</strong> ${escapeHtml(q.reponse)}</div>`
             : `<input type="text" id="rep-${q.id}" placeholder="Ta réponse..." style="margin-top:8px;">
-               <button class="send" onclick="repondre(${q.id})">Répondre</button>`}
+               <button class="send" onclick="repondre('${q.id}')">Répondre</button>`}
         </div>
       `).join('');
     }
-
-    afficher();
   </script>
 </body>
 </html>
