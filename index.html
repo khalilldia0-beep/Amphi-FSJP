@@ -3,55 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AmphiLive - FSJP</title>
+  <title>AmphiLive - UCAD / FSJP</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --success: #16a34a;
+      --ucad-blue: #1d8fe1;
+      --ucad-deep: #0b4f8a;
+      --ucad-ink: #0f172a;
+      --ucad-ice: #e8f4fd;
+      --success: #15803d;
       --danger: #dc2626;
       --warn: #d97706;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --muted: #475569;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
     body {
-      background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 100%);
-      margin: 0; padding: 15px; min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(29, 143, 225, 0.24), transparent 55%),
+        linear-gradient(160deg, #0b4f8a 0%, #1d8fe1 42%, #eef6fc 100%);
+      margin: 0; padding: 16px; min-height: 100vh;
       display: flex; justify-content: center; align-items: flex-start;
     }
     .box {
       background: var(--card); width: 100%; max-width: 560px;
-      padding: 22px; border-radius: 18px;
-      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
-      animation: fadeIn 0.4s ease;
+      padding: 24px; border-radius: 20px;
+      border: 1px solid rgba(11, 79, 138, 0.16);
+      box-shadow: 0 18px 40px rgba(11, 79, 138, 0.25);
+      animation: fadeIn 0.45s ease;
+      overflow: hidden;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.96); }
+      from { opacity: 0; transform: scale(0.97); }
       to { opacity: 1; transform: scale(1); }
     }
-    h1 { text-align: center; font-size: 24px; margin: 0 0 6px; color: var(--primary-dark); }
-    .subtitle { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 18px; background: #f1f5f9; padding: 5px; border-radius: 12px; }
+    .brand-header {
+      background: linear-gradient(135deg, var(--ucad-ink) 0%, var(--ucad-deep) 55%, var(--ucad-blue) 100%);
+      color: #ffffff;
+      margin: -24px -24px 20px;
+      padding: 22px 20px;
+      text-align: center;
+      border-bottom: 4px solid #ffffff;
+    }
+    .logo-ring {
+      width: 86px; height: 86px; margin: 0 auto 10px;
+      border-radius: 50%; padding: 4px;
+      background: #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: 0.4px; }
+    .motto { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.9; margin-top: 4px; }
+    .subtitle { font-size: 13px; opacity: 0.95; margin-top: 6px; }
+    .tabs {
+      display: flex; gap: 8px; margin-bottom: 18px;
+      background: var(--ucad-ice); padding: 5px; border-radius: 12px;
+      border: 1px solid rgba(29, 143, 225, 0.22);
+    }
     .tab {
       flex: 1; padding: 10px; border: none; border-radius: 9px;
-      background: transparent; font-weight: 600; cursor: pointer;
-      color: var(--muted); transition: all 0.25s ease;
+      background: transparent; font-weight: 700; cursor: pointer;
+      color: var(--ucad-deep); transition: all 0.25s ease;
     }
-    .tab.active { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+    .tab.active {
+      background: linear-gradient(135deg, var(--ucad-deep), var(--ucad-blue));
+      color: #ffffff; box-shadow: 0 4px 12px rgba(11, 79, 138, 0.3);
+    }
     input, textarea {
       width: 100%; padding: 12px 14px; margin-bottom: 10px;
       border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px;
       transition: border 0.2s, box-shadow 0.2s;
     }
     input:focus, textarea:focus {
-      outline: none; border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+      outline: none; border-color: var(--ucad-blue);
+      box-shadow: 0 0 0 3px rgba(29, 143, 225, 0.18);
     }
     button.btn {
       width: 100%; padding: 12px; border: none; border-radius: 10px;
@@ -59,21 +90,23 @@
       transition: transform 0.15s ease, opacity 0.2s;
     }
     button.btn:active { transform: scale(0.98); }
-    button.btn-primary { background: var(--primary); color: white; }
-    button.btn-success { background: var(--success); color: white; }
-    button.btn-warn { background: var(--warn); color: white; }
-    button.btn-danger { background: var(--danger); color: white; }
-    button.btn-outline { background: #e2e8f0; color: var(--text); margin-top: 8px; }
+    button.btn-primary { background: linear-gradient(135deg, var(--ucad-deep), var(--ucad-blue)); color: #fff; }
+    button.btn-success { background: var(--success); color: #fff; }
+    button.btn-warn { background: var(--warn); color: #fff; }
+    button.btn-danger { background: var(--danger); color: #fff; }
+    button.btn-outline { background: var(--ucad-ice); color: var(--ucad-ink); margin-top: 8px; }
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .row-actions .btn { flex: 1; min-width: 150px; }
     .card {
-      background: #f8fafc; border-left: 4px solid var(--primary);
+      background: #f8fbff; border-left: 4px solid var(--ucad-blue);
       padding: 13px; border-radius: 10px; margin-top: 12px;
       animation: popIn 0.3s ease; word-wrap: break-word;
+      border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
     }
     .card.closed { border-left-color: var(--danger); opacity: 0.92; }
     .room-badge {
-      display: inline-block; background: #dbeafe; color: #1e40af;
+      display: inline-block; background: var(--ucad-ice); color: var(--ucad-deep);
+      border: 1px solid rgba(29, 143, 225, 0.35);
       padding: 5px 12px; border-radius: 20px; font-weight: 700; font-size: 14px;
       letter-spacing: 1px;
     }
@@ -91,23 +124,30 @@
       margin-top: 8px; color: #166534; font-size: 14px;
     }
     .section-title {
-      font-size: 15px; font-weight: 700; color: var(--text);
-      margin: 18px 0 8px; padding-bottom: 5px; border-bottom: 2px solid #e2e8f0;
+      font-size: 15px; font-weight: 700; color: var(--ucad-deep);
+      margin: 18px 0 8px; padding-bottom: 5px; border-bottom: 2px solid var(--ucad-ice);
     }
     .hidden { display: none; }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #1e293b; color: white; padding: 10px 20px;
+      background: var(--ucad-ink); color: #ffffff; padding: 10px 20px;
       border-radius: 30px; font-size: 14px; font-weight: 600;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.2); z-index: 999;
+      border: 1px solid var(--ucad-blue);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); z-index: 999;
       animation: fadeIn 0.3s ease;
     }
   </style>
 </head>
 <body>
   <div class="box">
-    <h1>AmphiLive</h1>
-    <div class="subtitle">Questions en direct, codes par séance & traçabilité (FSJP)</div>
+    <header class="brand-header">
+      <div class="logo-ring">
+        <img class="logo-img" src="download.webp" alt="Sceau de l'Université Cheikh Anta Diop de Dakar">
+      </div>
+      <h1>AmphiLive</h1>
+      <div class="motto">Lux Mea Lex</div>
+      <div class="subtitle">Questions en direct, codes par séance &amp; traçabilité</div>
+    </header>
 
     <div class="tabs">
       <button class="tab active" id="tabEtudiant" onclick="switchMode('etudiant')">Étudiant</button>
@@ -166,7 +206,7 @@
 
         <div class="section-title">Créer une nouvelle salle de cours</div>
         <input type="text" id="newRoomName" placeholder="Nom du cours (ex: Droit constitutionnel L1)">
-        <button class="btn btn-success" onclick="createRoom()">Créer la salle & générer un code</button>
+        <button class="btn btn-success" onclick="createRoom()">Créer la salle &amp; générer un code</button>
 
         <div class="section-title">Mes salles</div>
         <div id="profRoomsList"></div>
@@ -191,7 +231,7 @@
           <div class="section-title">Historique des codes de cette salle</div>
           <div id="profCodeHistory" class="meta"></div>
 
-          <div class="section-title">Questions des étudiants (traçabilité date & heure)</div>
+          <div class="section-title">Questions des étudiants (traçabilité date &amp; heure)</div>
           <div id="profQuestionsList"></div>
         </div>
       </div>
@@ -203,7 +243,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, addDoc, onSnapshot, updateDoc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, collection, addDoc, onSnapshot, updateDoc, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDITmvnYQ3lCWTH-rejb5DhLDkDX_COrYk",
@@ -268,7 +308,6 @@
       document.getElementById('tabProf').classList.toggle('active', mode === 'prof');
     };
 
-    // ================= AUTH PROFESSEUR =================
     onAuthStateChanged(auth, (user) => {
       if (user) {
         document.getElementById('profAuthBox').classList.add('hidden');
@@ -306,7 +345,6 @@
 
     window.profLogout = () => signOut(auth);
 
-    // ================= GESTION SALLES (PROF) =================
     window.createRoom = async function() {
       const name = document.getElementById('newRoomName').value.trim();
       if (!name) return alert("Écris le nom du cours !");
@@ -349,7 +387,7 @@
               <span class="room-badge" style="margin-top:4px;">${escapeHtml(r.activeCode)}</span>
               <div class="meta">Séance du ${escapeHtml(formatDateOnly(r.courseDate))}</div>
             </div>
-            <span style="color:var(--primary);font-weight:bold;">Ouvrir</span>
+            <span style="color:var(--ucad-deep);font-weight:bold;">Ouvrir</span>
           </div>`;
         }).join('');
       });
@@ -453,7 +491,6 @@
       showToast("Réponse envoyée !");
     };
 
-    // ================= CÔTÉ ÉTUDIANT =================
     window.joinRoom = async function() {
       const code = document.getElementById('studentRoomCode').value.trim().toUpperCase();
       if (!code) return alert("Entre le code du cours.");
